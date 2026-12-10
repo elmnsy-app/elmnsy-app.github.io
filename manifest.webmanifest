@@ -1,18 +1,24 @@
 {
-  "name": "ELMNSY — بنك أسئلة المنهج",
+  "id": "./index.html",
+  "name": "ELMNSY — بنك أسئلة المنهج | محمود الشريف",
   "short_name": "ELMNSY",
-  "description": "بنك أسئلة خمس مواد من كتب المنهج: اختبار تفاعلي، بنك أسئلة بالمراجع، تحدي أونلاين بكود، ويشتغل أوفلاين.",
+  "description": "بنك أسئلة خمس مواد من كتب المنهج. اختبار تفاعلي وبنك أسئلة وتحدي أونلاين، ويعمل أوفلاين. © محمود الشريف — كل الحقوق محفوظة.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#0b1020",
   "theme_color": "#0b1020",
   "categories": [
     "education"
   ],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -31,6 +37,15 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
     }
-  ]
+  ],
+  "author": {
+    "name": "محمود الشريف"
+  }
 }
