@@ -1,5 +1,5 @@
 /* ELMNSY service worker — أوفلاين بعد أول فتحة */
-const CACHE = "elmnsy-v7";
+const CACHE = "elmnsy-v8";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 
