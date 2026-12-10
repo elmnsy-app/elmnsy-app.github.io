@@ -5,8 +5,8 @@
    - التحديث في الخلفية (stale-while-revalidate) + إعلان للصفحة إن فيه نسخة جديدة
    - طلبات قاعدة بيانات التحدي بتروح على النت مباشرة ومش بتتخزن
    © 2026 ELMNSY — كل الحقوق محفوظة */
-const VERSION = "elmnsy-aa1e4e3a1b";
-const HASHES = {"./index.html":"t2rw7zdqt2VexpMpkkRpV3eYGX03Ob1cfXERd3Mh6Oc=","./manifest.webmanifest":"ceKnmzvF9LP53rRsaHiIkI7RDvVert1DGOoRK/QNTMQ=","./icons/icon-192.png":"lUZGh9fmI31NrNlAJeLZtYiSMUEtQv94dJJ4ZjXi/R8=","./icons/icon-512.png":"F80Xt/CWoGuQ5vLoL6x6xJPo4BRkj5b0SmfgpcmLdDA=","./icons/icon-maskable-512.png":"7r6sX5ornKRVqrSfNX1ufHfMl1EL6c4M48uCm4Q8PNE=","./icons/apple-touch-icon.png":"rn4NxQNja8zl5qZoTnPi8qU8stopY6B5nQ5br1tfXsQ=","./bank1.js":"9hJiA9k5wbdNyzMiwlMsVkh8oCerf3BVyBHcds4EVJY=","./bank2.js":"kZWQh+jIfpbOdqjOfT55AsOlVZsl81uPFCAjqQbb5OI=","./bank3.js":"1gxctfmY2R0EYpAQHWOxZdPwylA0B+lSRdAK+BzoDw0=","./bank4.js":"ZOuu3qHHGq59amvO/tJZNdis+2JcCPzrbb1y4hAI3rs=","./bank5.js":"NcOzLrYMrLDwGchdlBNoTW0JezBHjSGLBOi81h6qcgs="};
+const VERSION = "elmnsy-7701825d71";
+const HASHES = {"./index.html":"CvhIbwbIXQXcJjSDKCUKt+fhGsZ1O9EfayexCOD3+Fc=","./manifest.webmanifest":"ceKnmzvF9LP53rRsaHiIkI7RDvVert1DGOoRK/QNTMQ=","./icons/icon-192.png":"lUZGh9fmI31NrNlAJeLZtYiSMUEtQv94dJJ4ZjXi/R8=","./icons/icon-512.png":"F80Xt/CWoGuQ5vLoL6x6xJPo4BRkj5b0SmfgpcmLdDA=","./icons/icon-maskable-512.png":"7r6sX5ornKRVqrSfNX1ufHfMl1EL6c4M48uCm4Q8PNE=","./icons/apple-touch-icon.png":"rn4NxQNja8zl5qZoTnPi8qU8stopY6B5nQ5br1tfXsQ=","./bank1.js":"9hJiA9k5wbdNyzMiwlMsVkh8oCerf3BVyBHcds4EVJY=","./bank2.js":"kZWQh+jIfpbOdqjOfT55AsOlVZsl81uPFCAjqQbb5OI=","./bank3.js":"1gxctfmY2R0EYpAQHWOxZdPwylA0B+lSRdAK+BzoDw0=","./bank4.js":"ZOuu3qHHGq59amvO/tJZNdis+2JcCPzrbb1y4hAI3rs=","./bank5.js":"NcOzLrYMrLDwGchdlBNoTW0JezBHjSGLBOi81h6qcgs="};
 const FILES = Object.keys(HASHES);
 const SCOPE = new URL(self.registration.scope).pathname;
 
