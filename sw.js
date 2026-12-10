@@ -9,6 +9,7 @@ const VERSION = "elmnsy-7701825d71";
 const HASHES = {"./index.html":"CvhIbwbIXQXcJjSDKCUKt+fhGsZ1O9EfayexCOD3+Fc=","./manifest.webmanifest":"ceKnmzvF9LP53rRsaHiIkI7RDvVert1DGOoRK/QNTMQ=","./icons/icon-192.png":"lUZGh9fmI31NrNlAJeLZtYiSMUEtQv94dJJ4ZjXi/R8=","./icons/icon-512.png":"F80Xt/CWoGuQ5vLoL6x6xJPo4BRkj5b0SmfgpcmLdDA=","./icons/icon-maskable-512.png":"7r6sX5ornKRVqrSfNX1ufHfMl1EL6c4M48uCm4Q8PNE=","./icons/apple-touch-icon.png":"rn4NxQNja8zl5qZoTnPi8qU8stopY6B5nQ5br1tfXsQ=","./bank1.js":"9hJiA9k5wbdNyzMiwlMsVkh8oCerf3BVyBHcds4EVJY=","./bank2.js":"kZWQh+jIfpbOdqjOfT55AsOlVZsl81uPFCAjqQbb5OI=","./bank3.js":"1gxctfmY2R0EYpAQHWOxZdPwylA0B+lSRdAK+BzoDw0=","./bank4.js":"ZOuu3qHHGq59amvO/tJZNdis+2JcCPzrbb1y4hAI3rs=","./bank5.js":"NcOzLrYMrLDwGchdlBNoTW0JezBHjSGLBOi81h6qcgs="};
 const FILES = Object.keys(HASHES);
 const SCOPE = new URL(self.registration.scope).pathname;
+const SIBLING = "/elmnsy-uni";   // موقع مجاور على نفس الدومين — الـSW ده مابيدخلش فيه
 
 const OFFLINE_HTML = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>ELMNSY</title>
@@ -76,6 +77,11 @@ self.addEventListener("fetch", event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;      // Supabase وغيره: نت مباشر
   if (/\/rest\/v1\//.test(url.pathname)) return;
+  // أي طلب للموقع المجاور: شبكة مباشرة، من غير ما نرجّع index.html بتاع الأسئلة ومن غير ما نلمس كاش الأسئلة
+  if (url.pathname === SIBLING || url.pathname.startsWith(SIBLING + "/")) {
+    if (req.mode === "navigate") event.respondWith(fetch(req));
+    return;
+  }
   const rel = relOf(url);
   if (!rel) return;
 
