@@ -4,9 +4,9 @@
      النسخة الجديدة مش هتتخزن والنسخة السليمة القديمة هي اللي بتفضل شغالة
    - التحديث في الخلفية (stale-while-revalidate) + إعلان للصفحة إن فيه نسخة جديدة
    - طلبات قاعدة بيانات التحدي بتروح على النت مباشرة ومش بتتخزن
-   © 2026 محمود الشريف — كل الحقوق محفوظة */
-const VERSION = "elmnsy-448faf5510";
-const HASHES = {"./index.html":"Ah5tDuGwjTfVCAPgnCKtI4470XT8c2OeGtiFUM8sMvQ=","./manifest.webmanifest":"dYCATONI+sn8/KD8c/qVBfPLwwipPvYCiZP+745ss6E=","./icons/icon-192.png":"lUZGh9fmI31NrNlAJeLZtYiSMUEtQv94dJJ4ZjXi/R8=","./icons/icon-512.png":"F80Xt/CWoGuQ5vLoL6x6xJPo4BRkj5b0SmfgpcmLdDA=","./icons/icon-maskable-512.png":"7r6sX5ornKRVqrSfNX1ufHfMl1EL6c4M48uCm4Q8PNE=","./icons/apple-touch-icon.png":"rn4NxQNja8zl5qZoTnPi8qU8stopY6B5nQ5br1tfXsQ=","./bank1.js":"U2uKJaatUO5YIal29EAEbgNmN6DP4JU0JK+sKY39ykA=","./bank2.js":"kItNukzX7NR8LoGb8VShBWFlCyJ2SWJAmPCaNO0ntAo=","./bank3.js":"cejhHYgSnrUNLYK0MDyQcQ1gUypivH0xSCNsOeMDzMc=","./bank4.js":"t6NUs5WWWzm2sOxZJlS9vBmyD4+Sz29aU+uXVxJGVWE=","./bank5.js":"DX0vGmZbVlieoeNuGtO/bkm9Npub8sTACnTmmDfAhHw="};
+   © 2026 ELMNSY — كل الحقوق محفوظة */
+const VERSION = "elmnsy-aa1e4e3a1b";
+const HASHES = {"./index.html":"t2rw7zdqt2VexpMpkkRpV3eYGX03Ob1cfXERd3Mh6Oc=","./manifest.webmanifest":"ceKnmzvF9LP53rRsaHiIkI7RDvVert1DGOoRK/QNTMQ=","./icons/icon-192.png":"lUZGh9fmI31NrNlAJeLZtYiSMUEtQv94dJJ4ZjXi/R8=","./icons/icon-512.png":"F80Xt/CWoGuQ5vLoL6x6xJPo4BRkj5b0SmfgpcmLdDA=","./icons/icon-maskable-512.png":"7r6sX5ornKRVqrSfNX1ufHfMl1EL6c4M48uCm4Q8PNE=","./icons/apple-touch-icon.png":"rn4NxQNja8zl5qZoTnPi8qU8stopY6B5nQ5br1tfXsQ=","./bank1.js":"9hJiA9k5wbdNyzMiwlMsVkh8oCerf3BVyBHcds4EVJY=","./bank2.js":"kZWQh+jIfpbOdqjOfT55AsOlVZsl81uPFCAjqQbb5OI=","./bank3.js":"1gxctfmY2R0EYpAQHWOxZdPwylA0B+lSRdAK+BzoDw0=","./bank4.js":"ZOuu3qHHGq59amvO/tJZNdis+2JcCPzrbb1y4hAI3rs=","./bank5.js":"NcOzLrYMrLDwGchdlBNoTW0JezBHjSGLBOi81h6qcgs="};
 const FILES = Object.keys(HASHES);
 const SCOPE = new URL(self.registration.scope).pathname;
 
@@ -15,7 +15,7 @@ const OFFLINE_HTML = `<!doctype html><html lang="ar" dir="rtl"><meta charset="ut
 <body style="font-family:Tahoma,sans-serif;background:#0b1020;color:#eef1ff;padding:48px 20px;text-align:center;line-height:1.9">
 <h1 style="letter-spacing:3px">ELMNSY</h1>
 <p>التطبيق لسه بيحمّل ملفاته. افتحه من الأيقونة على الشاشة، أو وصّل النت مرة واحدة.</p>
-<p style="opacity:.6;font-size:12px">© محمود الشريف</p>
+<p style="opacity:.6;font-size:12px">© ELMNSY</p>
 </body></html>`;
 
 async function sha256(buf) {
