@@ -5,8 +5,8 @@
    - التحديث في الخلفية (stale-while-revalidate) + إعلان للصفحة إن فيه نسخة جديدة
    - طلبات قاعدة بيانات التحدي بتروح على النت مباشرة ومش بتتخزن
    © 2026 محمود الشريف — كل الحقوق محفوظة */
-const VERSION = "elmnsy-2ca0474f9b";
-const HASHES = {"./index.html":"Tu//O1mXXj3LupNB/cy78IDXsENVeyL5GrhfGoIM2AY=","./manifest.webmanifest":"dYCATONI+sn8/KD8c/qVBfPLwwipPvYCiZP+745ss6E=","./icons/icon-192.png":"lUZGh9fmI31NrNlAJeLZtYiSMUEtQv94dJJ4ZjXi/R8=","./icons/icon-512.png":"F80Xt/CWoGuQ5vLoL6x6xJPo4BRkj5b0SmfgpcmLdDA=","./icons/icon-maskable-512.png":"7r6sX5ornKRVqrSfNX1ufHfMl1EL6c4M48uCm4Q8PNE=","./icons/apple-touch-icon.png":"rn4NxQNja8zl5qZoTnPi8qU8stopY6B5nQ5br1tfXsQ=","./bank1.js":"XY8Rxt4YklJQ1aBuwy9+LjVaRgfLl2zYa/x/6a3N0bg=","./bank2.js":"mySHA8Y0pgp9lr7fTKIoW5S2ACfhdHVEeGd1x1DD5+U=","./bank3.js":"4lYJt8gdnEuVzezS83KJOnzEOvpgXPWStoHFLn/yzT4=","./bank4.js":"XdSMciUMOmHF6+ULjNjNbpcNH44DS5TDFhsRtQ6jDFA=","./bank5.js":"rCP7Aek1YDb7vXQAy7Zh9RfB3KNWYdhxK0ZdkWbSCXQ="};
+const VERSION = "elmnsy-448faf5510";
+const HASHES = {"./index.html":"Ah5tDuGwjTfVCAPgnCKtI4470XT8c2OeGtiFUM8sMvQ=","./manifest.webmanifest":"dYCATONI+sn8/KD8c/qVBfPLwwipPvYCiZP+745ss6E=","./icons/icon-192.png":"lUZGh9fmI31NrNlAJeLZtYiSMUEtQv94dJJ4ZjXi/R8=","./icons/icon-512.png":"F80Xt/CWoGuQ5vLoL6x6xJPo4BRkj5b0SmfgpcmLdDA=","./icons/icon-maskable-512.png":"7r6sX5ornKRVqrSfNX1ufHfMl1EL6c4M48uCm4Q8PNE=","./icons/apple-touch-icon.png":"rn4NxQNja8zl5qZoTnPi8qU8stopY6B5nQ5br1tfXsQ=","./bank1.js":"U2uKJaatUO5YIal29EAEbgNmN6DP4JU0JK+sKY39ykA=","./bank2.js":"kItNukzX7NR8LoGb8VShBWFlCyJ2SWJAmPCaNO0ntAo=","./bank3.js":"cejhHYgSnrUNLYK0MDyQcQ1gUypivH0xSCNsOeMDzMc=","./bank4.js":"t6NUs5WWWzm2sOxZJlS9vBmyD4+Sz29aU+uXVxJGVWE=","./bank5.js":"DX0vGmZbVlieoeNuGtO/bkm9Npub8sTACnTmmDfAhHw="};
 const FILES = Object.keys(HASHES);
 const SCOPE = new URL(self.registration.scope).pathname;
 
