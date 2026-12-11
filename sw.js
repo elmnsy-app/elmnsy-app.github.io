@@ -137,3 +137,4 @@ self.addEventListener("fetch", event => {
     return fresh || new Response("", { status: 504, statusText: "offline" });
   })());
 });
+
