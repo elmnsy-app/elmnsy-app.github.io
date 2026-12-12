@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>مبادئ محاسبة التكاليف — شرح مبسط ورسومات متحركة | ELMNSY</title>
+<meta name="description" content="شرح مبسط لمقرر مبادئ محاسبة التكاليف في ست وحدات: أساسيات، تبويب العناصر، نظريات التحميل، التكلفة والحجم والربح، نظام المراحل، والتكلفة على أساس النشاط. أمثلة محلولة ورسومات متحركة.">
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg1:#0b1020; --bg2:#1b1040; --bg3:#10243f;
+  --card:rgba(255,255,255,.07); --card2:rgba(255,255,255,.045);
+  --bd:rgba(255,255,255,.14); --bd2:rgba(255,255,255,.09);
+  --tx:#eef1ff; --mut:#9aa6d0;
+  --ac:#7c5cff; --cy:#2fd4ff; --ok:#22c58b; --no:#ff5470; --gold:#ffc857;
+  --grad:linear-gradient(90deg,var(--ac),var(--cy));
+  --r:22px; --r2:16px;
+  --shadow:0 12px 40px rgba(0,0,0,.35);
+  --hdr:64px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  color:var(--tx);
+  background:linear-gradient(135deg,var(--bg1),var(--bg2) 60%,var(--bg3)) fixed;
+  line-height:1.85;
+  font-size:16px;
+  padding-top:calc(var(--hdr) + env(safe-area-inset-top,0px));
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  overflow-x:hidden;
+}
+img,svg,canvas{max-width:100%}
+a{color:var(--cy);text-decoration:none}
+::selection{background:rgba(124,92,255,.45)}
+
+/* ---------- header ---------- */
+header{
+  position:fixed; top:0; inset-inline:0;
+  height:calc(var(--hdr) + env(safe-area-inset-top,0px));
+  padding-top:env(safe-area-inset-top,0px);
+  background:#0b1020;
+  border-bottom:1px solid var(--bd2);
+  box-shadow:0 8px 22px rgba(0,0,0,.45);
+  z-index:60;
+}
+.hin{height:var(--hdr);display:flex;align-items:center;gap:10px;padding:0 12px;max-width:900px;margin:0 auto;position:relative}
+.brand{
+  direction:ltr; font-weight:900; font-size:17px; letter-spacing:2.5px;
+  padding:5px 11px; border-radius:11px; background:var(--grad); color:#fff;
+  box-shadow:0 4px 18px rgba(124,92,255,.45); flex:0 0 auto;
+}
+.hsub{font-size:12.5px;color:var(--mut);line-height:1.3;min-width:0}
+.hsub b{display:block;color:var(--tx);font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{position:absolute;inset-inline:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}
+.prog i{display:block;height:100%;width:0;background:var(--grad);border-radius:0 3px 3px 0;transition:width .15s linear}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky; top:calc(var(--hdr) + env(safe-area-inset-top,0px)); z-index:50;
+  background:#0e1530;
+  border-bottom:1px solid var(--bd2);
+  box-shadow:0 6px 16px rgba(0,0,0,.28);
+}
+.nrow{display:flex;gap:7px;overflow-x:auto;padding:9px 12px;scrollbar-width:none;max-width:900px;margin:0 auto}
+.nrow::-webkit-scrollbar{display:none}
+.nav a{
+  flex:0 0 auto;font-size:13.5px;padding:7px 13px;border-radius:99px;
+  background:rgba(255,255,255,.06);border:1px solid var(--bd2);color:var(--mut);
+  transition:.25s;white-space:nowrap
+}
+.nav a.active{background:rgba(124,92,255,.22);border-color:rgba(124,92,255,.7);color:#fff;box-shadow:0 0 0 1px rgba(124,92,255,.35)}
+.nav a:active{transform:scale(.97)}
+
+/* ---------- layout ---------- */
+.wrap{max-width:880px;margin:0 auto;padding:16px 14px 40px}
+.card{
+  background:var(--card);border:1px solid var(--bd);border-radius:var(--r);
+  padding:20px 18px;box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  margin:0 0 16px;
+}
+.card.tight{padding:16px}
+h1{font-size:27px;line-height:1.35;margin:4px 0 8px;text-align:center;font-weight:800}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);text-align:center;margin:0 auto 16px;font-size:14.5px;max-width:46ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 18px}
+.chip{
+  font-size:12.5px;padding:5px 12px;border-radius:99px;
+  background:rgba(255,255,255,.07);border:1px solid var(--bd2);color:var(--mut)
+}
+.chip b{color:var(--tx);font-weight:700}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font:inherit;font-size:15.5px;font-weight:700;color:#fff;cursor:pointer;
+  border:0;border-radius:14px;padding:13px 20px;background:var(--grad);
+  box-shadow:0 8px 24px rgba(124,92,255,.4);transition:.2s
+}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn.ghost{background:rgba(255,255,255,.08);border:1px solid var(--bd);box-shadow:none;color:var(--tx);font-weight:600}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.cta .btn{flex:1 1 150px}
+
+/* ---------- toc ---------- */
+.toc{margin-top:4px}
+.toc h2{font-size:15px;color:var(--mut);font-weight:700;margin:0 0 10px;letter-spacing:.2px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.toc a{
+  display:flex;gap:12px;align-items:flex-start;padding:12px 13px;border-radius:var(--r2);
+  background:rgba(255,255,255,.04);border:1px solid var(--bd2);color:var(--tx);
+  transition:.22s
+}
+.toc a:hover{background:rgba(124,92,255,.13);border-color:rgba(124,92,255,.5);transform:translateY(-2px)}
+.tn{
+  flex:0 0 30px;height:30px;border-radius:10px;display:grid;place-items:center;
+  background:var(--grad);color:#fff;font-weight:800;font-size:14px;
+  box-shadow:0 3px 12px rgba(124,92,255,.35)
+}
+.tt{min-width:0}
+.tt b{display:block;font-size:15px;font-weight:700;line-height:1.4}
+.tt small{display:block;color:var(--mut);font-size:12.5px;line-height:1.55;margin-top:2px}
+
+/* ---------- unit ---------- */
+.unit{scroll-margin-top:calc(var(--hdr) + 62px);padding-top:6px;margin-bottom:8px}
+.viz,.card{scroll-margin-top:calc(var(--hdr) + 62px)}
+.uhead{display:flex;align-items:center;gap:12px;margin:26px 0 4px}
+.unum{
+  flex:0 0 46px;height:46px;border-radius:15px;display:grid;place-items:center;
+  background:var(--grad);color:#fff;font-weight:900;font-size:19px;
+  box-shadow:0 6px 20px rgba(124,92,255,.4)
+}
+.uhead h2{font-size:20.5px;margin:0;line-height:1.35;font-weight:800}
+.uhead .small{display:block;color:var(--mut);font-size:12.5px;font-weight:500;margin-top:1px}
+.idea{
+  border-inline-start:3px solid transparent;
+  border-image:linear-gradient(180deg,var(--ac),var(--cy)) 1;
+  background:rgba(124,92,255,.1);
+  padding:12px 14px;border-radius:14px 0 0 14px;margin:10px 0 18px;font-size:15px
+}
+.idea b{color:#fff}
+h3{font-size:17px;margin:26px 0 8px;font-weight:800;display:flex;align-items:center;gap:9px}
+h3::before{content:"";width:4px;height:18px;border-radius:3px;background:var(--grad);flex:0 0 4px}
+h4{font-size:15px;margin:18px 0 6px;color:#fff;font-weight:700}
+p{margin:0 0 12px}
+p:last-child{margin-bottom:0}
+.k{color:#fff;font-weight:700;background:rgba(124,92,255,.2);padding:1px 6px;border-radius:6px;white-space:nowrap}
+.num{direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}
+ul.clean,ol.clean{margin:0 0 12px;padding-inline-start:20px}
+ul.clean li,ol.clean li{margin:6px 0}
+ul.clean li::marker{color:var(--ac)}
+
+/* formula */
+.fx{
+  background:linear-gradient(180deg,rgba(47,212,255,.1),rgba(124,92,255,.08));
+  border:1px solid rgba(124,92,255,.4);border-radius:var(--r2);
+  padding:12px 14px;margin:12px 0
+}
+.fx .lbl{display:block;font-size:11.5px;color:var(--cy);font-weight:700;margin-bottom:4px;letter-spacing:.3px}
+.fx .eq{font-size:15.5px;line-height:1.9;font-weight:700;color:#fff}
+.fx .eq small{font-weight:500;color:var(--mut);font-size:12.5px;display:block;margin-top:3px;line-height:1.6}
+.fx .eq .op{color:var(--cy);font-weight:800;padding:0 3px}
+
+/* callouts */
+.note{
+  border-radius:var(--r2);padding:12px 14px;margin:14px 0;font-size:14.5px;
+  background:rgba(255,200,87,.09);border:1px solid rgba(255,200,87,.35)
+}
+.note b{color:var(--gold)}
+.note::before{content:"خد بالك";display:block;font-size:11.5px;font-weight:800;color:var(--gold);letter-spacing:.4px;margin-bottom:3px}
+.note.tip{background:rgba(34,197,139,.09);border-color:rgba(34,197,139,.35)}
+.note.tip b{color:var(--ok)}
+.note.tip::before{content:"الخلاصة";color:var(--ok)}
+
+/* real life example */
+.rl{
+  display:flex;gap:12px;padding:14px;border-radius:var(--r2);margin:14px 0;
+  background:rgba(47,212,255,.07);border:1px solid rgba(47,212,255,.28)
+}
+.rl .ico{flex:0 0 34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(47,212,255,.16);font-size:17px}
+.rl .bd{min-width:0;font-size:14.5px}
+.rl .bd b{display:block;font-size:12px;color:var(--cy);letter-spacing:.4px;margin-bottom:2px}
+
+/* ---------- visualization ---------- */
+.viz{
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));
+  border:1px solid var(--bd);border-radius:var(--r);padding:16px 14px 14px;margin:18px 0;
+  box-shadow:var(--shadow);position:relative;overflow:hidden
+}
+.viz::after{
+  content:"";position:absolute;inset:0 0 auto;height:2px;
+  background:var(--grad);opacity:.85
+}
+.vh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.vh h4{margin:0;font-size:14.5px;display:flex;align-items:center;gap:7px}
+.vh h4::before{
+  content:"";width:7px;height:7px;border-radius:50%;background:var(--cy);
+  box-shadow:0 0 0 4px rgba(47,212,255,.18);flex:0 0 7px
+}
+.vh .hint{font-size:11px;color:var(--mut);text-align:end;line-height:1.4;max-width:40%;flex:0 0 auto}
+.plot{position:relative;width:100%}
+canvas.plot{display:block;width:100%;height:250px;border-radius:14px;background:rgba(0,0,0,.22);touch-action:pan-y}
+.ctrls{display:grid;gap:12px;margin-top:12px}
+.ctrl{display:grid;gap:5px}
+.ctrl label{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--mut)}
+.ctrl label b{color:#fff;font-size:14px;font-variant-numeric:tabular-nums;direction:ltr}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer;margin:0
+}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,rgba(124,92,255,.9),rgba(47,212,255,.9));border:1px solid rgba(255,255,255,.12)}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;margin-top:-9px;
+  background:#fff;border:3px solid var(--ac);box-shadow:0 2px 10px rgba(0,0,0,.5)
+}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:linear-gradient(90deg,rgba(124,92,255,.9),rgba(47,212,255,.9))}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--ac)}
+.readouts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.ro{
+  background:rgba(0,0,0,.26);border:1px solid var(--bd2);border-radius:13px;padding:9px 11px;
+  display:flex;flex-direction:column;gap:1px;min-width:0
+}
+.ro span{font-size:11.5px;color:var(--mut);line-height:1.35;display:block}
+.ro b{font-size:16.5px;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;text-align:start;letter-spacing:.2px}
+.ro.g b{color:var(--ok)} .ro.r b{color:var(--no)} .ro.y b{color:var(--gold)} .ro.c b{color:var(--cy)}
+
+/* svg diagram bits */
+.dg{width:100%;height:auto;display:block;overflow:visible}
+.dg .box{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.18);stroke-width:1.2;rx:12}
+.dg .box.hi{fill:rgba(124,92,255,.2);stroke:rgba(124,92,255,.75)}
+.dg .box.out{fill:rgba(34,197,139,.16);stroke:rgba(34,197,139,.6)}
+.dg text{fill:#eef1ff;font-family:inherit;font-size:12px;text-anchor:middle}
+.dg text.mut{fill:#9aa6d0;font-size:10.5px}
+.dg text.big{font-size:15px;font-weight:800}
+.dg .ln{stroke:rgba(255,255,255,.3);stroke-width:1.6;fill:none}
+.dg .flow{stroke:rgba(150,130,255,.6);stroke-width:2;fill:none;stroke-dasharray:7 9;opacity:.85}
+.dg .play .flow,.dg.play .flow{animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-32}}
+.dg .pop{opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
+.dg.play .pop{opacity:1;transform:none}
+
+/* bars (css) */
+.bars{display:grid;gap:10px;margin-top:6px}
+.brow{display:grid;grid-template-columns:74px 1fr 62px;gap:8px;align-items:center;font-size:12.5px}
+.brow .nm{color:var(--mut);line-height:1.25}
+.brow .tr{height:14px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}
+.brow .tr i{
+  position:absolute;inset-block:0;inset-inline-start:0;width:0;border-radius:99px;
+  background:var(--grad);transition:width .8s cubic-bezier(.22,1,.36,1)
+}
+.brow .tr i.g{background:linear-gradient(90deg,var(--ok),#7be0b8)}
+.brow .tr i.r{background:linear-gradient(90deg,var(--no),#ff8fa1)}
+.brow .tr i.y{background:linear-gradient(90deg,var(--gold),#ffe1a0)}
+.brow .vl{text-align:start;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr}
+
+/* ---------- solved problem ---------- */
+.solved{border-color:rgba(255,200,87,.28)}
+.sh{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.sh .tag{
+  font-size:11px;font-weight:800;letter-spacing:.4px;color:#1a1400;
+  background:linear-gradient(90deg,var(--gold),#ffe1a0);padding:3px 9px;border-radius:99px
+}
+.sh h4{margin:0;font-size:15.5px}
+.qtext{font-size:14.5px;color:var(--mut);margin-bottom:10px}
+.qtext b{color:var(--tx)}
+.steps{display:grid;gap:0;margin:6px 0 0}
+.step{
+  display:none;gap:11px;padding:11px 0;border-top:1px dashed var(--bd2);font-size:14.5px
+}
+.step.on{display:flex;animation:sin .45s ease both}
+@keyframes sin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.step .sn{
+  flex:0 0 24px;height:24px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(124,92,255,.22);border:1px solid rgba(124,92,255,.5);color:#fff;
+  font-size:12px;font-weight:800;margin-top:2px
+}
+.step .sb{min-width:0}
+.step .sb b{color:#fff}
+.calc{
+  display:block;direction:ltr;text-align:start;font-variant-numeric:tabular-nums;
+  background:rgba(0,0,0,.3);border:1px solid var(--bd2);border-radius:9px;
+  padding:6px 9px;margin-top:5px;font-size:13px;color:#cfe0ff;overflow-x:auto;white-space:nowrap
+}
+.sbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.sbtns .btn{font-size:13.5px;padding:9px 14px;border-radius:11px;flex:0 0 auto}
+.ans{
+  display:none;margin-top:12px;padding:12px 14px;border-radius:var(--r2);
+  background:rgba(34,197,139,.14);border:1px solid rgba(34,197,139,.5);font-size:15px
+}
+.ans.on{display:block;animation:sin .5s ease both}
+.ans b{color:var(--ok);font-size:16px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+th,td{padding:7px 8px;text-align:center;border-bottom:1px solid var(--bd2)}
+th{color:var(--mut);font-weight:700;font-size:12.5px;background:rgba(255,255,255,.04)}
+td:first-child,th:first-child{text-align:start}
+tbody tr:last-child td{border-bottom:0;font-weight:800;color:#fff}
+td.n{font-variant-numeric:tabular-nums;direction:ltr}
+
+/* ---------- quiz ---------- */
+.quiz{border-color:rgba(47,212,255,.22)}
+.qz{margin:0 0 14px}
+.qz:last-child{margin-bottom:0}
+.qz .qq{font-size:14.5px;font-weight:700;margin-bottom:8px;line-height:1.6}
+.qz .qq span{color:var(--mut);font-weight:500;font-size:12px;display:block;margin-bottom:2px}
+.opts{display:grid;gap:7px}
+.opt{
+  font:inherit;font-size:14px;text-align:start;color:var(--tx);cursor:pointer;
+  background:rgba(255,255,255,.05);border:1px solid var(--bd2);border-radius:12px;
+  padding:9px 12px;transition:.18s
+}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.1);border-color:var(--bd)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:rgba(34,197,139,.2);animation:glow .7s}
+.opt.no{border-color:var(--no);background:rgba(255,84,112,.16);animation:shk .45s}
+@keyframes glow{50%{box-shadow:0 0 22px rgba(34,197,139,.6)}}
+@keyframes shk{20%,60%{transform:translateX(7px)}40%,80%{transform:translateX(-7px)}}
+.exp{display:none;font-size:13.5px;color:var(--mut);margin-top:8px;padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.05);border-inline-start:3px solid var(--ok)}
+.exp.on{display:block;animation:sin .4s ease both}
+.exp b{color:var(--ok)}
+
+/* svg build-up segments */
+.dg .seg{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.dg.play .seg{transform:scaleY(1)}
+#seg1 .seg{transition-delay:.05s}
+#seg2 .seg{transition-delay:.28s}
+#seg3 .seg{transition-delay:.5s}
+#seg4 .seg{transition-delay:.72s}
+#seg5 .seg{transition-delay:.94s}
+#seg6 .seg{transition-delay:1.16s}
+#unit1{transition-delay:1.65s}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
+.js .rv.show{opacity:1;transform:none}
+
+footer{color:var(--mut);font-size:12.5px;text-align:center;padding:26px 14px 10px;line-height:1.9}
+footer b{color:var(--tx)}
+.top{display:flex;justify-content:center;margin:8px 0 0}
+
+@media(min-width:760px){
+  body{font-size:16.5px}
+  .wrap{padding:22px 18px 50px}
+  .card{padding:24px 24px}
+  h1{font-size:33px}
+  .uhead h2{font-size:24px}
+  .readouts{grid-template-columns:repeat(4,1fr)}
+  canvas.plot{height:320px}
+  .ctrls{grid-template-columns:1fr 1fr}
+  .toc ol{grid-template-columns:1fr 1fr}
+  .cta .btn{flex:0 0 auto}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.className+=' js';</script>
+<header>
+  <div class="hin">
+    <div class="brand">ELMNSY</div>
+    <div class="hsub">
+      <b>مبادئ محاسبة التكاليف</b>
+      <span>شرح مبسط · أمثلة محلولة · رسومات متحركة</span>
+    </div>
+  </div>
+  <div class="prog"><i id="bar"></i></div>
+</header>
+
+<nav class="nav" aria-label="تنقل بين الوحدات">
+  <div class="nrow" id="navrow">
+    <a href="#top" data-u="top">الفهرس</a>
+    <a href="#u1" data-u="u1">١. الأساسيات</a>
+    <a href="#u2" data-u="u2">٢. تبويب العناصر</a>
+    <a href="#u3" data-u="u3">٣. نظريات التحميل</a>
+    <a href="#u4" data-u="u4">٤. التكلفة والحجم والربح</a>
+    <a href="#u5" data-u="u5">٥. نظام المراحل</a>
+    <a href="#u6" data-u="u6">٦. ABC</a>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+
+  <section class="card" style="margin-top:8px">
+    <h1>مبادئ <span class="g">محاسبة التكاليف</span></h1>
+    <p class="sub">المقرر كله في ست وحدات: من «إيه هي محاسبة التكاليف» لحد «التكلفة على أساس النشاط». كل وحدة فيها شرح بالمصري، مثال من الواقع، رسم متحرك تشوف فيه الأرقام بتتغير، ومسألة محلولة خطوة بخطوة.</p>
+    <div class="chips">
+      <span class="chip"><b>٦</b> وحدات</span>
+      <span class="chip"><b>٩١</b> سؤال من ملخص المادة</span>
+      <span class="chip">كتاب د. أماني الملجي · <b>١٧٧</b> صفحة</span>
+      <span class="chip">يشتغل أوفلاين</span>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#u1">ابدأ من الأول</a>
+      <a class="btn ghost" href="#toc">الفهرس</a>
+    </div>
+  </section>
+
+  <section class="card toc" id="toc">
+    <h2>الفهرس</h2>
+    <ol>
+      <li><a href="#u1"><span class="tn">١</span><span class="tt"><b>أساسيات محاسبة التكاليف</b><small>يعني إيه، مين بيستفيد منها، إيه أهدافها، وإيه مقومات نظام التكاليف الثمانية</small></span></a></li>
+      <li><a href="#u2"><span class="tn">٢</span><span class="tt"><b>تبويب عناصر التكاليف</b><small>نوعي ووظيفي ومباشر/غير مباشر ومتغير/ثابت، ومعاهم التكلفة والمصروف والخسارة والضياع</small></span></a></li>
+      <li><a href="#u3"><span class="tn">٣</span><span class="tt"><b>نظريات تحميل التكاليف</b><small>الإجمالية والمتغيرة والطاقة المستغلة: مين يتحمل بالتكلفة الثابتة؟</small></span></a></li>
+      <li><a href="#u4"><span class="tn">٤</span><span class="tt"><b>التكلفة والحجم والربح</b><small>هامش المساهمة، نقطة التعادل، هامش الأمان، والأرباح المستهدفة</small></span></a></li>
+      <li><a href="#u5"><span class="tn">٥</span><span class="tt"><b>قياس التكلفة في نظام المراحل</b><small>الوحدات المتجانسة، تكلفة المرحلة، والإنتاج تحت التشغيل</small></span></a></li>
+      <li><a href="#u6"><span class="tn">٦</span><span class="tt"><b>التكلفة على أساس النشاط (ABC)</b><small>مسببات التكلفة، معدل التخصيص، وليه الطريقة التقليدية بتظلم المنتجات</small></span></a></li>
+    </ol>
+  </section>
+  <!-- ================= UNIT 1 ================= -->
+  <section class="unit" id="u1">
+    <div class="uhead">
+      <div class="unum">١</div>
+      <div><h2>أساسيات محاسبة التكاليف<span class="small">الوحدة الأولى · ص ١١–٣٦ من الكتاب</span></h2></div>
+    </div>
+
+    <div class="idea rv"><b>الفكرة في سطر:</b> محاسبة التكاليف فرع من المحاسبة بيشتغل جوّا المنشأة، بيجمّع عناصر التكلفة ويوزّعها على مراكز التكلفة والمنتجات، عشان الإدارة تعرف تكلفة الوحدة، وتسعّر صح، وتراقب، وتاخد قرار.</div>
+
+    <div class="card rv">
+      <h3>يعني إيه «محاسبة تكاليف»؟</h3>
+      <p>المحاسبة المالية بتحكي للعالم اللي بره: المستثمر، البنك، مصلحة الضرائب. محاسبة التكاليف بتحكي <span class="k">للإدارة</span> بس. مش بتسأل «الشركة كسبت كام؟» بس، بتسأل سؤال أدق: <b>المنتج ده اتكلف كام، وليه، ومين المسؤول عن الزيادة؟</b></p>
+      <p>الكتاب بيعرّفها كده: فرع من فروع المحاسبة، بتقدّم بيانات تكاليفية للأطراف الداخلية، بتسجّل عناصر النفقات وتبوّبها وتحلّلها وتخصّصها على مراكز التكلفة وأوامر التشغيل، بهدف حساب تكلفة المنتجات وإعداد تقارير لتقييم الأداء.</p>
+      <p>وفيها تلات كلمات بتتكرر في أي تعريف: <b>تجميع</b> العناصر، <b>تحليل</b> وتبويب، <b>تخصيص</b> على المستفيد. أي نظام تكاليف ناقص واحد منهم بيبقى ناقص.</p>
+
+      <h4>الفرق بينها وبين المحاسبة المالية</h4>
+      <table>
+        <thead><tr><th>وجه المقارنة</th><th>المحاسبة المالية</th><th>محاسبة التكاليف</th></tr></thead>
+        <tbody>
+          <tr><td>نوع البيانات</td><td>مالية (نقدية)</td><td>تكاليفية: نقدية وكمية</td></tr>
+          <tr><td>الهدف</td><td>المركز المالي ونتيجة الأعمال</td><td>مساعدة الإدارة في وظايفها واتخاذ القرار</td></tr>
+          <tr><td>الأطراف المستفيدة</td><td>داخلية وخارجية</td><td>داخلية فقط</td></tr>
+          <tr><td>المخرجات</td><td>قوايم نمطية دورية إجمالية</td><td>قوايم متنوعة مستمرة تفصيلية</td></tr>
+          <tr><td>الزمن</td><td>أحداث تاريخية</td><td>تاريخية + تقديرات مستقبلية</td></tr>
+        </tbody>
+      </table>
+      <div class="note tip">مش خصمين لبعض. المحاسبة المالية بتدّي التكاليف <b>إجماليات</b> العناصر، والتكاليف بترجّع لها <b>تكلفة المخزون وتكلفة المبيعات</b>. والمطابقة بين الإجمالي والتفصيل هي أهم رقابة على التسجيل.</div>
+
+      <h3>أهداف محاسبة التكاليف</h3>
+      <p>في البيئة الحديثة (إنتاج مرن صغير الحجم، تخصص المنشآت، استجابة سريعة للتغيرات) بعض الأهداف كبر وبعضها تراجع:</p>
+      <ol class="clean">
+        <li><b>قياس تكلفة الأداء:</b> تكلفة كل عنصر، وكل مرحلة، وكل مركز، وكل وحدة منتج.</li>
+        <li><b>المساهمة في التسعير:</b> تغطي التكلفة على الأقل، وتدّي بيانات لتخفيض الأسعار لو السوق طلب.</li>
+        <li><b>قياس الأداء الفعلي:</b> قوايم نتائج لكل منتج، مش للمنشأة كلها بس.</li>
+        <li><b>مساعدة الإدارة في التخطيط والموازنات التقديرية.</b></li>
+        <li><b>الرقابة على عناصر التكاليف:</b> مقارنة الفعلي بالمعدّل مسبقًا وكشف الانحرافات وأسبابها.</li>
+        <li><b>مساعدة الإدارة في اتخاذ القرارات:</b> شراء ولا تصنيع، تسعير، قبول طلبية.</li>
+        <li><b>تراجع هدف تقييم المخزون:</b> مع JIT المخزون بيقل، فبقى هدف ثانوي.</li>
+        <li><b>تراجع هدف تخصيص الاستثمارات:</b> المنشأة المعاصرة متخصصة في نشاط واحد.</li>
+      </ol>
+
+      <h3>مقومات نظام التكاليف الثمانية</h3>
+      <p>ده سؤال امتحان بيتكرر. النظام مش مجرد دفاتر، هو ثمانية قرارات بتتبني فوق بعض:</p>
+      <ol class="clean">
+        <li><b>دليل عناصر التكاليف:</b> حصر وتبويب وترميز البنود (أجور، مستلزمات سلعية، خدمية…).</li>
+        <li><b>تحديد مراكز التكلفة:</b> تقسيم المنشأة لمراكز إنتاج وخدمات إنتاجية وتسويقية وإدارية.</li>
+        <li><b>دليل وحدات الإنتاج أو النشاط:</b> الوحدة اللي هتعبّر بيها عن التكلفة (كرتونة، طن، ساعة خدمة).</li>
+        <li><b>تحديد فترة التكاليف:</b> الفترة اللي بتُجمع عليها — وفيها موازنة بين السرعة والدقة.</li>
+        <li><b>تحديد نظم التكاليف:</b> أوامر ولا مراحل.</li>
+        <li><b>تحديد طرق التكاليف:</b> فعلية ولا معيارية ولا تقديرية.</li>
+        <li><b>تحديد الدورات المستندية:</b> خط سير المستند من لحظة الإنفاق لحد القيد.</li>
+        <li><b>تحديد المجموعة الدفترية:</b> دفاتر مستقلة للتكاليف ولا مندمجة مع المالية.</li>
+      </ol>
+      <div class="note">أي حاجة عن «نسبة هامش الأمان» أو «نقطة التعادل» دي من الوحدة الرابعة، مش من مقومات النظام.</div>
+
+      <h3>مراكز التكلفة</h3>
+      <p>مركز التكلفة هو الوحدة الطبيعية أو الإدارية اللي بتتجمّع فيها عناصر التكلفة المتشابهة، ويكون له منتج أو خدمة قابلة للقياس. أربعة أنواع:</p>
+      <ul class="clean">
+        <li><b>مراكز إنتاج:</b> اللي بتعمل المنتج نفسه (ورشة، خط تعبئة).</li>
+        <li><b>مراكز خدمات إنتاجية:</b> بتخدم الإنتاج من غير ما ترتبط بمنتج بذاته (صيانة، كهرباء، نقل داخلي).</li>
+        <li><b>مراكز خدمات تسويقية:</b> بحوث وتسويق وبيع.</li>
+        <li><b>مراكز خدمات إدارية وتمويلية:</b> الأجهزة المالية والإدارية والإشراف.</li>
+      </ul>
+
+      <div class="rl">
+        <div class="ico">☕</div>
+        <div class="bd"><b>من الواقع</b>كافيه بيبيع ١٠٠٠ كوباية قهوة في الشهر. البُن واللبن والكوباية = مواد مباشرة. الباريستا = أجور مباشرة. إيجار المكان وإهلاك الماكينة واشتراك النت = تكاليف غير مباشرة. لو صاحب الكافيه حسب «الكوباية بتتكلف كام» بجمع أول عنصرين بس، هيبيع بخسارة وهو فاكر إنه كسبان.</div>
+      </div>
+    </div>
+
+    <!-- VIZ 1 -->
+    <div class="viz" id="viz1">
+      <div class="vh">
+        <h4>من عناصر التكلفة لتكلفة الوحدة</h4>
+        <div class="hint">الرسم بيتبني لوحده<br>من تحت لفوق</div>
+      </div>
+      <svg class="dg" id="dg1" viewBox="0 0 360 400" role="img" aria-label="رسم متحرك يوضح بناء تكلفة الإنتاج من عناصر التكلفة حتى تكلفة الوحدة">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#a78bfa"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#2fd4ff"/><stop offset="1" stop-color="#7ee8ff"/>
+          </linearGradient>
+          <linearGradient id="g3" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#ffc857"/><stop offset="1" stop-color="#ffe1a0"/>
+          </linearGradient>
+        </defs>
+
+        <text x="285" y="26" id="t1total" style="font-size:17px;font-weight:800">96,000</text>
+        <text x="285" y="42" class="mut" style="font-size:9.5px">تكلفة الإنتاج (جنيه)</text>
+
+        <g id="seg1">
+          <rect class="seg" x="250" y="203.7" width="70" height="108.3" rx="7" fill="url(#g1)"/>
+          <line class="ln" x1="236" y1="257.8" x2="250" y2="257.8"/>
+          <text x="120" y="253" style="font-size:11px">مواد مباشرة</text>
+          <text x="120" y="269" style="font-size:11.5px;font-weight:800">40,000</text>
+        </g>
+        <g id="seg2">
+          <rect class="seg" x="250" y="136" width="70" height="67.7" rx="7" fill="url(#g2)"/>
+          <line class="ln" x1="236" y1="169.8" x2="250" y2="169.8"/>
+          <text x="120" y="165" style="font-size:11px">أجور مباشرة</text>
+          <text x="120" y="181" style="font-size:11.5px;font-weight:800">25,000</text>
+        </g>
+        <g id="seg3">
+          <rect class="seg" x="250" y="122.4" width="70" height="13.6" rx="5" fill="url(#g2)" opacity=".7"/>
+          <line class="ln" x1="236" y1="129.2" x2="250" y2="129.2"/>
+          <text x="120" y="132.5" style="font-size:10px">خدمات مباشرة 5,000</text>
+        </g>
+        <g id="seg4">
+          <rect class="seg" x="250" y="100.8" width="70" height="21.7" rx="5" fill="url(#g3)"/>
+          <line class="ln" x1="236" y1="111.6" x2="250" y2="111.6"/>
+          <text x="120" y="114.8" style="font-size:10px">مواد غير مباشرة 8,000</text>
+        </g>
+        <g id="seg5">
+          <rect class="seg" x="250" y="68.3" width="70" height="32.5" rx="5" fill="url(#g3)" opacity=".88"/>
+          <line class="ln" x1="236" y1="84.5" x2="250" y2="84.5"/>
+          <text x="120" y="81" style="font-size:10.5px">أجور غير مباشرة</text>
+          <text x="120" y="95" style="font-size:11px;font-weight:800">12,000</text>
+        </g>
+        <g id="seg6">
+          <rect class="seg" x="250" y="52" width="70" height="16.3" rx="5" fill="url(#g3)" opacity=".72"/>
+          <line class="ln" x1="236" y1="60.1" x2="250" y2="60.1"/>
+          <text x="120" y="63.5" style="font-size:10px">خدمات غير مباشرة 6,000</text>
+        </g>
+
+        <text x="120" y="296" style="font-size:9.5px;fill:#a78bfa">● مباشر: تكلفة أولية 70,000</text>
+        <text x="120" y="312" style="font-size:9.5px;fill:#ffc857">● غير مباشر: تكلفة إضافية 26,000</text>
+
+        <g id="unit1" class="pop">
+          <rect x="8" y="330" width="344" height="58" rx="14" fill="rgba(34,197,139,.12)" stroke="rgba(34,197,139,.5)"/>
+          <text x="180" y="352" style="font-size:10.5px;fill:#9aa6d0">تكلفة الإنتاج ÷ 1,000 وحدة منتجة</text>
+          <text x="180" y="374" style="font-size:16px;font-weight:800;fill:#22c58b">96 جنيه للوحدة</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- SOLVED 1 -->
+    <div class="card solved" id="s1">
+      <div class="sh"><span class="tag">مسألة محلولة</span><h4>تكلفة الإنتاج وتكلفة الوحدة</h4></div>
+      <p class="qtext">مركز إنتاج أنتج <b>1,000 وحدة</b>. البيانات: مواد مباشرة 40,000 · أجور مباشرة 25,000 · مصروفات مباشرة 5,000 · مواد غير مباشرة 8,000 · أجور غير مباشرة 12,000 · خدمات غير مباشرة 6,000 جنيه. <b>المطلوب:</b> التكلفة الأولية، التكلفة الإضافية، تكلفة الإنتاج، تكلفة الوحدة.</p>
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div class="sb"><b>التكلفة الأولية</b> = العناصر المباشرة الثلاثة.<span class="calc">40,000 + 25,000 + 5,000 = 70,000</span></div></div>
+        <div class="step"><div class="sn">2</div><div class="sb"><b>التكلفة الإضافية (غير المباشرة)</b> = العناصر غير المباشرة الثلاثة.<span class="calc">8,000 + 12,000 + 6,000 = 26,000</span></div></div>
+        <div class="step"><div class="sn">3</div><div class="sb"><b>تكلفة الإنتاج</b> = أولية + إضافية.<span class="calc">70,000 + 26,000 = 96,000</span></div></div>
+        <div class="step"><div class="sn">4</div><div class="sb"><b>تكلفة الوحدة</b> = تكلفة الإنتاج ÷ عدد الوحدات.<span class="calc">96,000 ÷ 1,000 = 96 جنيه/وحدة</span></div></div>
+      </div>
+      <div class="ans"><b>الإجابة:</b> التكلفة الأولية 70,000 · الإضافية 26,000 · تكلفة الإنتاج 96,000 · تكلفة الوحدة 96 جنيه.</div>
+      <div class="sbtns">
+        <button class="btn" data-step="s1">الخطوة الجاية</button>
+        <button class="btn ghost" data-all="s1">اعرض الحل كله</button>
+      </div>
+    </div>
+
+    <!-- QUIZ 1 -->
+    <div class="card quiz">
+      <h3>من الامتحان</h3>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد</span>تختلف محاسبة التكاليف عن المحاسبة المالية في أن الأطراف المستفيدة من تقاريرها هي:</div>
+        <div class="opts">
+          <button class="opt">أطراف خارجية فقط</button>
+          <button class="opt">أطراف خارجية وداخلية</button>
+          <button class="opt">جهات ضريبية ورقابية</button>
+          <button class="opt" data-c="1">أطراف داخلية فقط</button>
+        </div>
+        <div class="exp"><b>صح.</b> محاسبة التكاليف تخدم الإدارة بمستوياتها التشغيلية والتنفيذية والعليا. المحاسبة المالية هي اللي بتخدم المستثمرين والدائنين والجهات الرقابية والضريبية.</div>
+      </div>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد · صعب</span>أي مما يلي ليس من مقومات نظام التكاليف الثمانية؟</div>
+        <div class="opts">
+          <button class="opt" data-c="1">تحديد نسبة هامش الأمان</button>
+          <button class="opt">تحديد مراكز التكلفة</button>
+          <button class="opt">تحديد الدورات المستندية</button>
+          <button class="opt">إعداد المجموعة الدفترية</button>
+        </div>
+        <div class="exp"><b>صح.</b> المقومات الثمانية: دليل عناصر التكاليف، مراكز التكلفة، دليل وحدات الإنتاج أو النشاط، فترة التكاليف، نظم التكاليف، طرق التكاليف، الدورات المستندية، المجموعة الدفترية. هامش الأمان من تحليل التعادل.</div>
+      </div>
+      <div class="qz">
+        <div class="qq"><span>صح أو خطأ</span>كلما قصرت فترة التكاليف زادت سرعة الرقابة واكتشاف الانحرافات.</div>
+        <div class="opts">
+          <button class="opt" data-c="1">صح</button>
+          <button class="opt">خطأ</button>
+        </div>
+        <div class="exp"><b>صح.</b> بس بشرط الموازنة: كل ما الفترة تقصر، البيانات تركّز على السرعة وبتضحي بشيء من الدقة. المعادلة اسمها «السرعة والدقة».</div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= UNIT 2 ================= -->
+  <section class="unit" id="u2">
+    <div class="uhead">
+      <div class="unum">٢</div>
+      <div><h2>تبويب عناصر التكاليف<span class="small">الوحدة الثانية · ص ٣٩–٦٥ من الكتاب</span></h2></div>
+    </div>
+
+    <div class="idea rv"><b>الفكرة في سطر:</b> نفس الجنيه اللي بتصرفه له أكتر من «عنوان». تبويب التكاليف مش حقيقة واحدة، هو ستة نظارات بتلبسها حسب الغرض: نوعي، وظيفي، مباشر، متغير، زمني، ورقابي.</div>
+
+    <div class="card rv">
+      <h3>١. التبويب النوعي: مواد، أجور، خدمات</h3>
+      <p>أساس أي نظام تكاليف. بتقسم العناصر حسب طبيعتها:</p>
+      <ul class="clean">
+        <li><b>المواد:</b> مواد ولوازم داخلة في المنتج (القطن في الغزل)، مواد استهلاكية وسيطة دورها غير مباشر (زيوت وشحوم الآلات)، ومواد تعبئة وتغليف (علب وصناديق).</li>
+        <li><b>العمل:</b> أجور ومرتبات، ساعات إضافية، عطلات مدفوعة، علاوات ومكافآت، تعويضات، واشتراكات اجتماعية.</li>
+        <li><b>الخدمات (مصروفات أخرى):</b> إنتاجية (صيانة، كهرباء، تأمين)، تسويقية (معارض، إعلان، نقل)، وإدارية وتمويلية (إيجار، إهلاك، فوائد).</li>
+      </ul>
+      <div class="fx">
+        <span class="lbl">القانون اللي بيتسأل عليه دايمًا</span>
+        <div class="eq">التكلفة الأولية <span class="op">=</span> مواد مباشرة <span class="op">+</span> أجور مباشرة <span class="op">+</span> مصروفات مباشرة
+          <small>والتكلفة الإضافية (الصناعية غير المباشرة) = مواد غير مباشرة + أجور غير مباشرة + خدمات غير مباشرة</small></div>
+      </div>
+      <p>وفي الصناعة الحديثة (آليّة عالية) عنصر الأجور صغر جدًا، فبقى التبويب الشايع مجموعتين بس: <span class="k">المواد المباشرة</span> و<span class="k">تكلفة التحويل</span> = أجور مباشرة + تكاليف إضافية.</p>
+
+      <h3>٢. التبويب الوظيفي: على حسب الوظيفة اللي استفادت</h3>
+      <ul class="clean">
+        <li><b>تكاليف إنتاجية (صناعية):</b> كل ما ينفق على الإنتاج حتى يصبح المنتج تامًا.</li>
+        <li><b>تكاليف تسويقية:</b> تخزين المنتج التام، إعلان، ترويج، بيع، نقل وتوزيع.</li>
+        <li><b>تكاليف إدارية وتمويلية:</b> إدارة عامة، تخطيط ورقابة، فوائد، إهلاك المباني الإدارية.</li>
+      </ul>
+      <p>الفرق بين ده والنوعي إن الوظيفي بيرد على سؤال «فين اتصرف؟» والنوعي بيرد على «على إيه اتصرف؟».</p>
+
+      <h3>٣. مباشر وغير مباشر: هل أقدر أتبعه؟</h3>
+      <p><b>مباشر</b> = ينفع ألحقه بالوحدة أو الأمر من غير أي تخمين (مواد أولية بأذون صرف، أجور مباشرة ببطاقات الوقت). <b>غير مباشر</b> = طبيعته مشتركة بين أكتر من منتج، فلازم <span class="k">تخصيص</span> بمعدل تحميل (زيوت، صيانة، إهلاك، إشراف).</p>
+      <div class="note">المباشر غالبًا متغير، والثابت غالبًا غير مباشر. لكن غير المباشر مش كله ثابت: فيه غير مباشر متغير (كهرباء الماكينات) وغير مباشر ثابت (إهلاك المبنى).</div>
+
+      <h3>٤. متغيرة وثابتة: سلوك التكلفة مع الحجم</h3>
+      <table>
+        <thead><tr><th>الخاصية</th><th>متغيرة</th><th>ثابتة</th></tr></thead>
+        <tbody>
+          <tr><td>الإجمالي</td><td>يتغير بنفس النسبة والاتجاه</td><td>ثابت داخل المدى الملائم</td></tr>
+          <tr><td>للوحدة</td><td>ثابت</td><td>يتناقص لما الحجم يزيد</td></tr>
+          <tr><td>المعادلة</td><td>ت.م = أ × س</td><td>ت.ث = ب</td></tr>
+          <tr><td>عند توقف الإنتاج</td><td>تصفر</td><td>تفضل مستحقة</td></tr>
+        </tbody>
+      </table>
+      <p><b>المدى الملائم</b> هو نطاق النشاط اللي جواه التكلفة الثابتة فعلًا ثابتة. برّه المدى (توسع كبير مثلًا) الثابتة بتقفز لأنك هتحتاج مبنى أو ماكينة جديدة. وفي المدى الملائم: المتغيرة للوحدة ثابتة، والثابتة للوحدة بتقل مع زيادة الحجم.</p>
+      <p><b>المختلطة</b> فيها شقين (ثابت ومتغير) زي فاتورة الكهرباء: اشتراك ثابت + استهلاك متغير. ودي محتاجة فصل قبل أي تحليل.</p>
+
+      <h3>٥. الزمن والرقابة والملاءمة</h3>
+      <ul class="clean">
+        <li><b>سلعية (تكلفة منتج):</b> قابلة للتخزين، بتلتصق بالوحدة، ولو اتباعت تتحول لمستنفذة في قائمة الدخل، ولو فضلت مخزون تفضل أصل.</li>
+        <li><b>زمنية (تكلفة فترة):</b> غير قابلة للتخزين، بتتحمل على الفترة نفسها (إدارية، تمويلية، تسويقية). وتنقسم لنفقة إيرادية جارية ونفقة رأسمالية مؤجلة.</li>
+        <li><b>معيارية:</b> وفق ظروف تشغيل واقعية، تُستخدم كمعيار للحكم على كفاءة الأداء.</li>
+        <li><b>نمطية:</b> في ظل كفاءة مثالية قصوى بلا هدر ولا أعطال، هدف طموح صعب التحقيق.</li>
+        <li><b>تقديرية:</b> مبنية على أحداث تاريخية أو تقدير شخصي، للاستخدام في الموازنات.</li>
+        <li><b>تفاضلية:</b> بتتأثر بالقرار. <b>غارقة:</b> حصلت خلاص ومش بتتأثر بأي قرار. <b>فرصة بديلة:</b> الربح اللي ضحيت بيه لما اخترت بديل تاني.</li>
+        <li><b>قابلة للرقابة:</b> حسب سلطة المسؤول، مش حسب طبيعة البند.</li>
+      </ul>
+
+      <h3>التكلفة والمصروف والخسارة والضياع</h3>
+      <table>
+        <thead><tr><th>المصطلح</th><th>المعنى</th></tr></thead>
+        <tbody>
+          <tr><td>التكلفة</td><td>تضحية لها علاقة سببية بالإنتاج والإيراد، بشرط الاستخدام والمعيارية، سواء اتدفعت ولا لأ</td></tr>
+          <tr><td>المصروف</td><td>نفقة تخص الفترة، علاقتها بالإنتاج غير مباشرة، ولازمها دفع أو التزام بدفع</td></tr>
+          <tr><td>الخسارة</td><td>إنفاق غير متوقع وغير ضروري ولا يمكن تجنبه (حريق، تلف مفاجئ) — على الأرباح والخسائر</td></tr>
+          <tr><td>الضياع</td><td>تضحية بلا منفعة بسبب قصور الكفاءة، ويمكن تجنبها — برضه على الأرباح والخسائر</td></tr>
+        </tbody>
+      </table>
+      <div class="note">الاتنين — الخسارة والضياع — مش بيُدرجوا ضمن عناصر التكاليف. الفرق بينهم: الخسارة «مش قادر أمنعها»، والضياع «كان ينفع أمنعه».</div>
+
+      <div class="rl">
+        <div class="ico">🍽️</div>
+        <div class="bd"><b>من الواقع</b>مطعم: المكونات اللي في الطبق = مباشرة متغيرة. غاز الفرن وكهرباء المطبخ = غير مباشرة متغيرة. إيجار المطبخ ومرتب الشيف = ثابتة. اشتراك الدليفري الشهري + عمولة كل أوردر = <b>مختلطة</b>. إعلان على السوشيال = تكلفة زمنية تسويقية، مش بتتحمل على الطبق.</div>
+      </div>
+    </div>
+
+    <!-- VIZ 2 -->
+    <div class="viz" id="viz2">
+      <div class="vh">
+        <h4>سلوك التكلفة مع حجم الإنتاج</h4>
+        <div class="hint">حرّك الشريط وشوف<br>تكلفة الوحدة بتتغير إزاي</div>
+      </div>
+      <canvas class="plot" id="cv2" height="250"></canvas>
+      <div class="ctrls">
+        <div class="ctrl">
+          <label for="v2">حجم الإنتاج (وحدة) <b id="v2lbl">1,000</b></label>
+          <input type="range" id="v2" min="500" max="4000" step="100" value="1000" aria-label="حجم الإنتاج بالوحدات">
+        </div>
+      </div>
+      <div class="bars" style="margin-top:14px">
+        <div class="brow" style="grid-template-columns:64px 1fr">
+          <span class="nm">تكوين تكلفة الوحدة</span>
+          <span class="tr" style="height:22px;display:flex;background:rgba(255,255,255,.06)">
+            <i id="ubarFix" style="position:static;height:100%;border-radius:0 99px 99px 0;background:linear-gradient(90deg,#ffc857,#ffe1a0)"></i>
+            <i id="ubarVar" style="position:static;height:100%;border-radius:99px 0 0 99px;background:linear-gradient(90deg,#a78bfa,#7c5cff)"></i>
+          </span>
+        </div>
+      </div>
+      <div class="readouts">
+        <div class="ro"><span>إجمالي المتغيرة</span><b id="r2v">3,000</b></div>
+        <div class="ro"><span>إجمالي الثابتة</span><b id="r2f">4,000</b></div>
+        <div class="ro c"><span>إجمالي التكلفة</span><b id="r2t">7,000</b></div>
+        <div class="ro y"><span>تكلفة الوحدة</span><b id="r2u">7.00</b></div>
+      </div>
+      <div class="readouts" style="margin-top:8px">
+        <div class="ro"><span>المتغيرة للوحدة</span><b id="r2uv">3.00</b></div>
+        <div class="ro"><span>الثابتة للوحدة</span><b id="r2uf">4.00</b></div>
+        <div class="ro g"><span>الثابتة لو زاد الحجم ١٠٠٪</span><b id="r2half">2.00</b></div>
+        <div class="ro"><span>المدى الملائم</span><b>500 – 4,000</b></div>
+      </div>
+    </div>
+
+    <!-- SOLVED 2 -->
+    <div class="card solved" id="s2">
+      <div class="sh"><span class="tag">مسألة محلولة</span><h4>استكمال بيانات التكلفة عند ثلاثة أحجام</h4></div>
+      <p class="qtext">عند إنتاج <b>1,000 وحدة</b> كانت التكاليف المتغيرة <b>3,000 جنيه</b> والثابتة <b>4,000 جنيه</b>. <b>المطلوب:</b> استكمال الجدول عند 2,000 و4,000 وحدة داخل المدى الملائم.</p>
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div class="sb"><b>المتغيرة للوحدة</b> ثابتة = 3,000 ÷ 1,000.<span class="calc">3,000 ÷ 1,000 = 3 جنيه/وحدة</span></div></div>
+        <div class="step"><div class="sn">2</div><div class="sb"><b>الثابتة الإجمالية</b> متتغيرش داخل المدى الملائم = 4,000 في كل الحالات.<span class="calc">ثابتة إجمالية = 4,000</span></div></div>
+        <div class="step"><div class="sn">3</div><div class="sb"><b>عند 2,000 وحدة:</b> متغيرة 6,000 + ثابتة 4,000.<span class="calc">2,000×3 = 6,000 → 6,000+4,000 = 10,000 → 10,000÷2,000 = 5</span></div></div>
+        <div class="step"><div class="sn">4</div><div class="sb"><b>عند 4,000 وحدة:</b> متغيرة 12,000 + ثابتة 4,000.<span class="calc">4,000×3 = 12,000 → 12,000+4,000 = 16,000 → 16,000÷4,000 = 4</span></div></div>
+      </div>
+      <div class="ans"><b>النتيجة:</b> 1,000 وحدة → 7 جنيه/وحدة · 2,000 وحدة → 5 · 4,000 وحدة → 4. الإجمالي بيزيد، لكن نصيب الوحدة بيقل، لأن الثابتة بتتوزع على وحدات أكتر.</div>
+      <div class="sbtns">
+        <button class="btn" data-step="s2">الخطوة الجاية</button>
+        <button class="btn ghost" data-all="s2">اعرض الحل كله</button>
+      </div>
+    </div>
+
+    <!-- QUIZ 2 -->
+    <div class="card quiz">
+      <h3>من الامتحان</h3>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد</span>تتكون التكلفة الأولية للإنتاج من:</div>
+        <div class="opts">
+          <button class="opt">مواد غير مباشرة وأجور غير مباشرة وخدمات</button>
+          <button class="opt" data-c="1">مواد مباشرة وأجور مباشرة ومصروفات مباشرة</button>
+          <button class="opt">مواد مباشرة وأجور مباشرة وتكاليف صناعية ثابتة</button>
+          <button class="opt">أجور مباشرة وتكاليف صناعية غير مباشرة متغيرة</button>
+        </div>
+        <div class="exp"><b>صح.</b> الأولية = العناصر المباشرة الثلاثة. الإضافية = المواد غير المباشرة + الأجور غير المباشرة + الخدمات غير المباشرة.</div>
+      </div>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد · صعب</span>داخل المدى الملائم للنشاط، فإن:</div>
+        <div class="opts">
+          <button class="opt">تثبت الثابتة للوحدة ويزيد إجمالي المتغيرة بنقص حجم النشاط</button>
+          <button class="opt" data-c="1">تثبت المتغيرة للوحدة ويتناقص نصيب الوحدة من الثابتة</button>
+          <button class="opt">يتغير إجمالي الثابتة طرديًا مع حجم النشاط داخل المدى الملائم</button>
+          <button class="opt">تتساوى المتغيرة للوحدة مع الثابتة للوحدة عند كل حجم من النشاط</button>
+        </div>
+        <div class="exp"><b>صح.</b> المتغيرة: إجماليها يزيد طرديًا ومتوسطها للوحدة ثابت. الثابتة: إجماليها ثابت ومتوسطها للوحدة يتناقص بزيادة الحجم.</div>
+      </div>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد · صعب</span>ما الفرق الجوهري بين الخسارة والضياع؟</div>
+        <div class="opts">
+          <button class="opt">الخسارة يمكن تجنبها دائمًا، والضياع غير متوقع ولا يمكن تجنبه إطلاقًا</button>
+          <button class="opt">الخسارة تدخل في تكلفة الإنتاج، والضياع يحمل على الأرباح والخسائر</button>
+          <button class="opt" data-c="1">الخسارة غير متوقعة ولا يمكن تجنبها، والضياع يمكن تجنبه</button>
+          <button class="opt">الخسارة ترتبط بالفترة الزمنية، والضياع يرتبط بوحدات الإنتاج</button>
+        </div>
+        <div class="exp"><b>صح.</b> الخسارة زي حريق أو تلف مفاجئ: غير متوقعة وغير قابلة للتجنب. الضياع نتيجة قصور كفاءة أو إهمال، ويمكن تجنبه. الاتنين على الأرباح والخسائر، ومش جزء من تكلفة الإنتاج.</div>
+      </div>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد</span>يعد إيجار عقار مملوك للمنشأة وتستخدمه في نشاطها مثالًا على:</div>
+        <div class="opts">
+          <button class="opt">التكلفة الغارقة</button>
+          <button class="opt" data-c="1">التكلفة الضمنية</button>
+          <button class="opt">تكلفة الفرصة البديلة</button>
+          <button class="opt">النفقة الرأسمالية</button>
+        </div>
+        <div class="exp"><b>صح.</b> التكلفة تُقاس بالاستخدام الفعلي أو المعياري مش بواقعة الدفع. العقار المملوك تكلفة حقيقية من غير تدفق نقدي، فهي تكلفة ضمنية.</div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= UNIT 3 ================= -->
+  <section class="unit" id="u3">
+    <div class="uhead">
+      <div class="unum">٣</div>
+      <div><h2>نظريات تحميل التكاليف<span class="small">الوحدة الثالثة · ص ٦٧–١٠٢ من الكتاب</span></h2></div>
+    </div>
+
+    <div class="idea rv"><b>الفكرة في سطر:</b> كل النظريات بتتفق على إن المتغيرة بتتحمل على الوحدة. الخلاف كله على <b>التكلفة الثابتة</b>: تتحمل كلها على الإنتاج؟ تطلع بره خالص؟ ولا تتحمل منها بس نسبة الطاقة اللي استغلتها فعلًا؟</div>
+
+    <div class="card rv">
+      <h3>ليه أصلًا فيه خلاف؟</h3>
+      <p>تخيل مصنع طاقته 5,000 وحدة بينتج 4,000 بس. الـ1,000 الفاضية دي بتكلف فلوس (إيجار، إهلاك، إشراف) من غير ما تنتج حاجة. السؤال: <b>مين يدفع تكلفة الـ1,000 دي؟</b> المنتج اللي اتباع؟ ولا المنشأة كلها كخسارة عطالة؟ كل نظرية بترد بشكل مختلف، وبالتالي تكلفة الوحدة وصافي الربح بيتغيروا.</p>
+
+      <h3>النظرية الإجمالية (الكلية)</h3>
+      <p>بتحمّل الوحدة بكل حاجة: مباشر وغير مباشر، متغير وثابت. حجة أصحابها إن الوحدات المنتجة هي السبب في كل التكاليف، فتحملها كلها.</p>
+      <div class="fx">
+        <span class="lbl">تكلفة الوحدة</span>
+        <div class="eq">مواد + أجور + تكاليف صناعية متغيرة <span class="op">+</span> (الثابتة ÷ الوحدات المنتجة)
+          <small>وهي المطلوبة في التقارير الخارجية وفق المعايير المتعارف عليها</small></div>
+      </div>
+      <p><b>مزاياها:</b> سهلة التطبيق، صافي الربح بيتفق مع دفاتر المحاسبة المالية، تتفق مع مبدأ مقابلة الإيرادات بالمصروفات، وتضمن إن سعر البيع مش أقل من التكلفة الكلية.</p>
+      <p><b>عيوبها:</b> نصيب الوحدة من الثابتة بيتقلب من فترة لفترة بمجرد تغير الإنتاج، فسعر البيع يبقى غير مستقر. وبتنقل تكلفة الطاقة غير المستغلة للمستهلك في صورة سعر أعلى. ومش مفيدة في القرارات قصيرة الأجل (زي قبول طلبية بسعر أقل من التكلفة الكلية لكن أعلى من المتغيرة). وبتنقل جزء من التكاليف الثابتة للفترة الجاية عن طريق تقييم المخزون، وده يخالف مبدأ استقلال السنوات.</p>
+
+      <h3>النظرية المتغيرة</h3>
+      <p>بتحمّل الوحدة بالمتغيرة بس، والثابتة كلها تكلفة فترة تروح قائمة الدخل. المنطق: الثابتة بتتحمل حتى لو المصنع وقف، فمش من العدل تحميلها على وحدات ممكن متتباعش.</p>
+      <div class="fx">
+        <span class="lbl">تكلفة الوحدة + هامش المساهمة</span>
+        <div class="eq">تكلفة الوحدة <span class="op">=</span> مواد + أجور + تكاليف صناعية متغيرة
+          <small>هامش المساهمة = الإيراد − المتغيرة (صناعية وتسويقية) − الثابتة = صافي الربح</small></div>
+      </div>
+      <p><b>مزاياها:</b> تكلفة الوحدة ثابتة ومستقرة فتصلح للتسعير والرقابة، متفقة مع تحليل التكلفة والحجم والربح، وبتتفق مع مبدأ استقلال السنوات، وبتحل مشكلة توزيع غير المباشر الثابت.</p>
+      <p><b>عيوبها:</b> بتتجاهل إن الإنتاج استفاد فعلًا من طاقة المصنع وجهوزيته، وصعب فصل المختلط (شبه المتغير وشبه الثابت) بدقة.</p>
+
+      <h3>نظرية الطاقة المستغلة</h3>
+      <p>حل وسط: بتحمّل الوحدة بالمتغيرة + <b>نسبة الثابتة اللي اتم استغلالها فعلًا</b>. الجزء غير المستغل بيتحمل على قائمة الدخل كتكلفة عطالة، مش على المنتج.</p>
+      <div class="fx">
+        <span class="lbl">القوانين</span>
+        <div class="eq">نسبة الاستغلال <span class="op">=</span> الطاقة الفعلية (الوحدات المنتجة) ÷ الطاقة المتاحة
+          <small>نسبة عدم الاستغلال = 100% − نسبة الاستغلال
+الثابتة المستغلة = الثابتة الكلية × نسبة الاستغلال
+الثابتة غير المستغلة = الثابتة الكلية × نسبة عدم الاستغلال</small></div>
+      </div>
+      <p>وفيه ثلاثة مفاهيم للطاقة: <b>القصوى</b> (أقصى طاقة ممكنة بدون أي أعطال — نظرية وصعب تطبيقها)، <b>المتاحة</b> (بعد الأعطال الطبيعية الحتمية — قابلة للتطبيق)، <b>الفعلية</b> (بعد كل الأعطال، الوضع الفعلي).</p>
+      <div class="note tip">ميزتها الكبيرة إن تكلفة الوحدة <b>مش بتتقلب</b> مع تغير الإنتاج، وفي نفس الوقت مش بتتجاهل الثابتة. وعيبها صعوبة قياس الطاقة المتاحة بدقة، وإنها بتشجع على استغلال الطاقة لأقصى درجة حتى لو المنتج مش هيتصرف.</div>
+
+      <h3>متى يتساوى صافي الربح في النظريتين الإجمالية والمتغيرة؟</h3>
+      <p>لما <b>الإنتاج يساوي المبيعات</b>، مفيش ثابتة محتجزة في المخزون، فالربح بيتساوى. لو الإنتاج أكبر من المبيعات، الإجمالية بتطلع ربح أعلى (لأن جزء من الثابتة اتخزن في المخزون). ولو المبيعات أكبر، العكس.</p>
+
+      <div class="rl">
+        <div class="ico">🏭</div>
+        <div class="bd"><b>من الواقع</b>مصنع أجهزة طاقته 10,000 جهاز في السنة، أنتج 8,000. لو حاسب تكلفة الجهاز بالثابتة كاملة، هتلاقيها 25% أغلى من الحقيقة التشغيلية، فتسعّر غالي وتخسر السوق. ولو حمّلت الثابتة المستغلة بس، السعر بيبقى عادل، والـ20% العاطلة بتظهر للإدارة كرقم واضح اسمه «تكلفة طاقة غير مستغلة» — وده اللي بيخليها تتحرك.</div>
+      </div>
+    </div>
+
+    <!-- VIZ 3 -->
+    <div class="viz" id="viz3">
+      <div class="vh">
+        <h4>نفس المصنع، ثلاث نظريات، ثلاث تكاليف للوحدة</h4>
+        <div class="hint">غيّر عدد الوحدات المنتجة<br>وشوف مين بيتحرك</div>
+      </div>
+      <canvas class="plot" id="cv3" height="270"></canvas>
+      <div class="ctrls">
+        <div class="ctrl">
+          <label for="v3">الوحدات المنتجة (الطاقة المتاحة 5,000) <b id="v3lbl">4,000</b></label>
+          <input type="range" id="v3" min="2000" max="5000" step="100" value="4000" aria-label="الوحدات المنتجة">
+        </div>
+      </div>
+      <div class="readouts">
+        <div class="ro"><span>الإجمالية للوحدة</span><b id="r3a">53.00</b></div>
+        <div class="ro g"><span>المتغيرة للوحدة</span><b id="r3b">28.00</b></div>
+        <div class="ro c"><span>المستغلة للوحدة</span><b id="r3c">48.00</b></div>
+        <div class="ro y"><span>ثابتة غير مستغلة</span><b id="r3d">20,000</b></div>
+      </div>
+    </div>
+
+    <!-- SOLVED 3 -->
+    <div class="card solved" id="s3">
+      <div class="sh"><span class="tag">مسألة محلولة</span><h4>تكلفة الوحدة في ظل النظريات الثلاث</h4></div>
+      <p class="qtext">مواد مباشرة <b>12</b> · أجور مباشرة <b>10</b> · تكاليف صناعية متغيرة <b>6</b> جنيه للوحدة. التكاليف الصناعية الثابتة <b>100,000</b> جنيه، الطاقة المتاحة <b>5,000</b> وحدة، والمنتج فعلًا <b>4,000</b> وحدة.</p>
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div class="sb"><b>التكلفة المتغيرة للوحدة</b> (أساس كل النظريات).<span class="calc">12 + 10 + 6 = 28 جنيه/وحدة</span></div></div>
+        <div class="step"><div class="sn">2</div><div class="sb"><b>الإجمالية:</b> الثابتة للوحدة = الثابتة ÷ الوحدات المنتجة.<span class="calc">100,000 ÷ 4,000 = 25 → 28 + 25 = 53 جنيه</span></div></div>
+        <div class="step"><div class="sn">3</div><div class="sb"><b>المتغيرة:</b> مفيش تحميل للثابتة أصلًا.<span class="calc">تكلفة الوحدة = 28 جنيه</span></div></div>
+        <div class="step"><div class="sn">4</div><div class="sb"><b>المستغلة:</b> نسبة الاستغلال = 4,000 ÷ 5,000 = 80%.<span class="calc">الثابتة المستغلة = 100,000 × 80% = 80,000 → 80,000 ÷ 4,000 = 20</span></div></div>
+        <div class="step"><div class="sn">5</div><div class="sb"><b>تكلفة الوحدة المستغلة</b> والثابتة غير المستغلة.<span class="calc">28 + 20 = 48 جنيه · غير مستغلة = 100,000 × 20% = 20,000</span></div></div>
+      </div>
+      <div class="ans"><b>الإجابة:</b> الإجمالية 53 · المتغيرة 28 · المستغلة 48 جنيه للوحدة. والـ20,000 جنيه ثابتة غير مستغلة تروح قائمة الدخل كتكلفة فترة، مش على الوحدة.</div>
+      <div class="sbtns">
+        <button class="btn" data-step="s3">الخطوة الجاية</button>
+        <button class="btn ghost" data-all="s3">اعرض الحل كله</button>
+      </div>
+    </div>
+
+    <!-- QUIZ 3 -->
+    <div class="card quiz">
+      <h3>من الامتحان</h3>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد</span>نسبة الاستغلال في نظرية الطاقة المستغلة تساوي:</div>
+        <div class="opts">
+          <button class="opt">الطاقة المتاحة ÷ الطاقة الفعلية</button>
+          <button class="opt" data-c="1">الطاقة الفعلية ÷ الطاقة المتاحة</button>
+          <button class="opt">الطاقة الفعلية ÷ الطاقة القصوى</button>
+          <button class="opt">الطاقة القصوى ÷ الطاقة المتاحة</button>
+        </div>
+        <div class="exp"><b>صح.</b> نسبة الاستغلال = الوحدات المنتجة ÷ الطاقة الإنتاجية المتاحة، ونسبة عدم الاستغلال = 100% − نسبة الاستغلال.</div>
+      </div>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد · صعب</span>إذا زادت الطاقة الإنتاجية المتاحة عن الوحدات المنتجة فعليًا، فإن التكلفة الثابتة غير المستغلة في نظرية الطاقة المستغلة:</div>
+        <div class="opts">
+          <button class="opt">تحمل على وحدات الإنتاج ضمن التكلفة الصناعية</button>
+          <button class="opt" data-c="1">تفصل وتحمل كتكلفة فترة في قائمة الدخل</button>
+          <button class="opt">تضاف إلى تكلفة مخزون آخر الفترة</button>
+          <button class="opt">تستبعد تمامًا من قائمة الدخل ومن التكاليف</button>
+        </div>
+        <div class="exp"><b>صح.</b> الوحدات تتحمل بالثابتة المستغلة، والثابتة غير المستغلة تتفصل وتُدرج في قائمة الدخل كتكلفة فترة عشان توضح تكلفة العطالة.</div>
+      </div>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد · صعب</span>يتساوى صافي الربح في ظل النظرية الإجمالية والنظرية المتغيرة عندما:</div>
+        <div class="opts">
+          <button class="opt">يزيد الإنتاج عن المبيعات</button>
+          <button class="opt">تقل المبيعات عن الإنتاج</button>
+          <button class="opt" data-c="1">يتساوى الإنتاج مع المبيعات</button>
+          <button class="opt">يوجد مخزون آخر الفترة</button>
+        </div>
+        <div class="exp"><b>صح.</b> لما الإنتاج = المبيعات مفيش ثابتة محتجزة في المخزون، فالربح يتساوى. لو الإنتاج أكبر، الإجمالية بتبقى أعلى.</div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= UNIT 4 ================= -->
+  <section class="unit" id="u4">
+    <div class="uhead">
+      <div class="unum">٤</div>
+      <div><h2>التكلفة والحجم والربح<span class="small">الوحدة الرابعة · ص ١١٤–١٣٠ من الكتاب</span></h2></div>
+    </div>
+
+    <div class="idea rv"><b>الفكرة في سطر:</b> نقطة التعادل هي الرقم اللي بيفصل بين الخسارة والربح. تحتها بتخسر، فوقها بتكسب، وعندها بالظبط الإيراد = التكلفة والربح صفر. وكل اللي محتاجه عشان تحسبها: التكاليف الثابتة وهامش المساهمة.</div>
+
+    <div class="card rv">
+      <h3>هامش المساهمة: أهم رقم في الوحدة دي</h3>
+      <p>كل وحدة بتبيعها بتسيب لك مبلغ بعد ما تخصم تكلفتها المتغيرة. المبلغ ده هو اللي بيساهم في تغطية الثابتة، وبعد ما الثابتة تتغطى كله، بيبقى ربح.</p>
+      <div class="fx">
+        <span class="lbl">القانون الأساسي</span>
+        <div class="eq">هامش المساهمة للوحدة <span class="op">=</span> سعر بيع الوحدة <span class="op">−</span> التكلفة المتغيرة للوحدة
+          <small>نسبة هامش المساهمة = هامش المساهمة للوحدة ÷ سعر بيع الوحدة</small></div>
+      </div>
+      <p>عند نقطة التعادل: <b>إجمالي هامش المساهمة = التكاليف الثابتة</b>، والربح صفر. أي وحدة فوق التعادل بتضيف لهامش المساهمة بتاعها للربح بالكامل.</p>
+
+      <h3>قوانين الوحدة (بنتسأل عنها حرفيًا)</h3>
+      <div class="fx">
+        <div class="eq">حجم التعادل (وحدات) <span class="op">=</span> التكاليف الثابتة ÷ هامش المساهمة للوحدة</div>
+      </div>
+      <div class="fx">
+        <div class="eq">قيمة مبيعات التعادل <span class="op">=</span> التكاليف الثابتة ÷ نسبة هامش المساهمة
+          <small>أو = حجم التعادل × سعر بيع الوحدة</small></div>
+      </div>
+      <div class="fx">
+        <div class="eq">حجم المبيعات لتحقيق ربح مستهدف <span class="op">=</span> (الثابتة + الربح المستهدف) ÷ هامش المساهمة للوحدة</div>
+      </div>
+      <div class="fx">
+        <div class="eq">قيمة المبيعات اللي تحقق نسبة ربح معينة <span class="op">=</span> الثابتة ÷ (نسبة هامش المساهمة <span class="op">−</span> نسبة الربح المطلوبة)</div>
+      </div>
+      <div class="fx">
+        <div class="eq">هامش الأمان <span class="op">=</span> المبيعات الفعلية (أو المتوقعة) <span class="op">−</span> مبيعات التعادل
+          <small>نسبة هامش الأمان = هامش الأمان ÷ المبيعات الفعلية × 100
+صافي الربح عند حجم معين = هامش الأمان بالوحدات × هامش المساهمة للوحدة</small></div>
+      </div>
+
+      <h3>العلاقات اللي بتتسأل في صح/خطأ</h3>
+      <table>
+        <thead><tr><th>لو حصل كده…</th><th>…يبقى التعادل</th></tr></thead>
+        <tbody>
+          <tr><td>التكاليف الثابتة زادت</td><td>يزيد (علاقة طردية)</td></tr>
+          <tr><td>سعر البيع زاد</td><td>يقل (علاقة عكسية)</td></tr>
+          <tr><td>التكلفة المتغيرة للوحدة زادت</td><td>يزيد</td></tr>
+          <tr><td>هامش الأمان زاد</td><td>درجة المخاطرة تقل</td></tr>
+        </tbody>
+      </table>
+      <div class="note">هامش الأمان العالي = أمان. لو المبيعات الفعلية قريبة من مبيعات التعادل، أي هزة في السوق بتحوّلك لخسارة. وبيستخدم كمان في الرقابة: بتقارن نسبة هامش الأمان الفعلية بالمخططة، والفرق بيوريك مشكلة بدأت.</div>
+
+      <div class="rl">
+        <div class="ico">🚚</div>
+        <div class="bd"><b>من الواقع</b>عربية فود ترك: إيجار وترخيص وتأمين 18,000 جنيه في الشهر (ثابتة). كل ساندوتش بيتبيع بـ40 جنيه وتكلفته المتغيرة 25 جنيه، يعني هامش مساهمة 15 جنيه. محتاج تبيع 1,200 ساندوتش في الشهر عشان تغطي الثابتة، وأي ساندوتش بعد كده بيحط 15 جنيه في جيبك. الرقم ده هو اللي بيحدد إذا كان المشروع ينفع ولا لأ قبل ما تشتري العربية أصلًا.</div>
+      </div>
+    </div>
+
+    <!-- VIZ 4 -->
+    <div class="viz" id="viz4">
+      <div class="vh">
+        <h4>خريطة التعادل بتتحرك</h4>
+        <div class="hint">غيّر الثابتة وحجم المبيعات<br>وشوف النقطة بتزحف</div>
+      </div>
+      <canvas class="plot" id="cv4" height="270"></canvas>
+      <div class="ctrls">
+        <div class="ctrl">
+          <label for="fc4">التكاليف الثابتة <b id="fc4lbl">180,000</b></label>
+          <input type="range" id="fc4" min="100000" max="300000" step="10000" value="180000" aria-label="التكاليف الثابتة">
+        </div>
+        <div class="ctrl">
+          <label for="v4">حجم المبيعات (وحدة) <b id="v4lbl">6,000</b></label>
+          <input type="range" id="v4" min="1000" max="8000" step="250" value="6000" aria-label="حجم المبيعات">
+        </div>
+      </div>
+      <div class="readouts">
+        <div class="ro"><span>هامش المساهمة للوحدة</span><b id="r4cm">45</b></div>
+        <div class="ro"><span>نسبة هامش المساهمة</span><b id="r4cmr">37.5%</b></div>
+        <div class="ro c"><span>حجم التعادل</span><b id="r4bep">4,000</b></div>
+        <div class="ro c"><span>قيمة التعادل</span><b id="r4bepv">480,000</b></div>
+      </div>
+      <div class="readouts" style="margin-top:8px">
+        <div class="ro g"><span>الربح عند الحجم الحالي</span><b id="r4p">90,000</b></div>
+        <div class="ro"><span>هامش الأمان (وحدة)</span><b id="r4mos">2,000</b></div>
+        <div class="ro y"><span>نسبة هامش الأمان</span><b id="r4mosr">33.3%</b></div>
+        <div class="ro"><span>سعر البيع / المتغيرة</span><b>120 / 75</b></div>
+      </div>
+    </div>
+
+    <!-- SOLVED 4 -->
+    <div class="card solved" id="s4">
+      <div class="sh"><span class="tag">مسألة محلولة</span><h4>من التعادل للربح المستهدف</h4></div>
+      <p class="qtext">سعر بيع الوحدة <b>120</b> جنيه، التكلفة المتغيرة للوحدة <b>75</b>، والتكاليف الثابتة السنوية <b>180,000</b>. <b>المطلوب:</b> هامش المساهمة، حجم وقيمة التعادل، الربح عند بيع 6,000 وحدة، هامش الأمان، وقيمة المبيعات اللي تحقق ربح 15% من المبيعات.</p>
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div class="sb"><b>هامش المساهمة للوحدة</b> ونسبته.<span class="calc">120 − 75 = 45 جنيه · 45 ÷ 120 = 37.5%</span></div></div>
+        <div class="step"><div class="sn">2</div><div class="sb"><b>حجم التعادل</b> بالوحدات.<span class="calc">180,000 ÷ 45 = 4,000 وحدة</span></div></div>
+        <div class="step"><div class="sn">3</div><div class="sb"><b>قيمة مبيعات التعادل.</b><span class="calc">4,000 × 120 = 480,000 جنيه (أو 180,000 ÷ 0.375)</span></div></div>
+        <div class="step"><div class="sn">4</div><div class="sb"><b>الربح عند 6,000 وحدة</b> = (الوحدات × هامش المساهمة) − الثابتة.<span class="calc">(6,000 × 45) − 180,000 = 270,000 − 180,000 = 90,000</span></div></div>
+        <div class="step"><div class="sn">5</div><div class="sb"><b>هامش الأمان</b> بالوحدات وبالنسبة.<span class="calc">6,000 − 4,000 = 2,000 وحدة → 2,000 ÷ 6,000 = 33.3%</span></div></div>
+        <div class="step"><div class="sn">6</div><div class="sb"><b>مبيعات تحقق ربح 15% من المبيعات.</b><span class="calc">180,000 ÷ (0.375 − 0.15) = 180,000 ÷ 0.225 = 800,000 جنيه</span></div></div>
+        <div class="step"><div class="sn">7</div><div class="sb"><b>تحقق من الحل:</b> ربح = (800,000 × 37.5%) − 180,000.<span class="calc">300,000 − 180,000 = 120,000 = 15% × 800,000 ✔</span></div></div>
+      </div>
+      <div class="ans"><b>الإجابة:</b> هامش المساهمة 45 جنيه (37.5%) · التعادل 4,000 وحدة = 480,000 جنيه · الربح عند 6,000 وحدة 90,000 · هامش الأمان 2,000 وحدة (33.3%) · ومبيعات 800,000 جنيه لربح 15%.</div>
+      <div class="sbtns">
+        <button class="btn" data-step="s4">الخطوة الجاية</button>
+        <button class="btn ghost" data-all="s4">اعرض الحل كله</button>
+      </div>
+    </div>
+
+    <!-- QUIZ 4 -->
+    <div class="card quiz">
+      <h3>من الامتحان</h3>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد</span>إذا كان سعر بيع الوحدة 20 جنيهًا والتكلفة المتغيرة للوحدة 12 جنيهًا، فإن هامش المساهمة للوحدة يساوي:</div>
+        <div class="opts">
+          <button class="opt">12 جنيهًا</button>
+          <button class="opt">20 جنيهًا</button>
+          <button class="opt" data-c="1">8 جنيهات</button>
+          <button class="opt">32 جنيهًا</button>
+        </div>
+        <div class="exp"><b>صح.</b> 20 − 12 = 8 جنيهات. لو حد جمع بدل ما يطرح، هيطلع 32 وهي الإجابة الغلط اللي مستنية.</div>
+      </div>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد</span>إذا كانت التكاليف الثابتة 60,000 جنيه وهامش المساهمة للوحدة 15 جنيهًا، فإن حجم التعادل يساوي:</div>
+        <div class="opts">
+          <button class="opt">900 وحدة</button>
+          <button class="opt">2,500 وحدة</button>
+          <button class="opt">3,750 وحدة</button>
+          <button class="opt" data-c="1">4,000 وحدة</button>
+        </div>
+        <div class="exp"><b>صح.</b> 60,000 ÷ 15 = 4,000 وحدة. الحيلة هنا إنك تقسم على هامش المساهمة مش على سعر البيع.</div>
+      </div>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد · صعب</span>لحساب قيمة المبيعات التي تحقق نسبة ربح معينة من المبيعات، يقسم مجموع التكاليف الثابتة على:</div>
+        <div class="opts">
+          <button class="opt">نسبة هامش المساهمة مضافًا إليها نسبة الربح</button>
+          <button class="opt">نسبة الربح المطلوبة مقسومة على هامش المساهمة</button>
+          <button class="opt">هامش المساهمة للوحدة مضروبًا في نسبة الربح</button>
+          <button class="opt" data-c="1">نسبة هامش المساهمة مطروحًا منها نسبة الربح</button>
+        </div>
+        <div class="exp"><b>صح.</b> المبيعات لازم تغطي الثابتة وتحقق الربح في نفس الوقت، فالهامش المتاح لتغطية الثابتة هو (نسبة هامش المساهمة − نسبة الربح).</div>
+      </div>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد · صعب</span>المبيعات الفعلية 400,000 جنيه، ونسبة هامش الأمان 25%، ونسبة هامش المساهمة 40%. صافي الربح يساوي:</div>
+        <div class="opts">
+          <button class="opt">100,000 جنيه</button>
+          <button class="opt" data-c="1">40,000 جنيه</button>
+          <button class="opt">160,000 جنيه</button>
+          <button class="opt">60,000 جنيه</button>
+        </div>
+        <div class="exp"><b>صح.</b> هامش الأمان بالقيمة = 400,000 × 25% = 100,000. الربح = 100,000 × 40% = 40,000. الخطأ الشايع إنك تضرب 400,000 في 40% وتنسى هامش الأمان.</div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= UNIT 5 ================= -->
+  <section class="unit" id="u5">
+    <div class="uhead">
+      <div class="unum">٥</div>
+      <div><h2>قياس التكلفة في نظام المراحل<span class="small">الوحدة الخامسة · ص ١٣٢–١٤٩ من الكتاب</span></h2></div>
+    </div>
+
+    <div class="idea rv"><b>الفكرة في سطر:</b> لما المنتج يبقى واحد متكرر وبيعدّي على مراحل، مش محتاج تحسب تكلفة كل قطعة لوحدها. بتجمع تكلفة المرحلة، وتحوّل أي إنتاج لسه ما خلصش لوحدات «متجانسة»، وتقسم. القسمة دي هي كل الحكاية.</div>
+
+    <div class="card rv">
+      <h3>الأوامر ولا المراحل؟</h3>
+      <table>
+        <thead><tr><th>وجه المقارنة</th><th>نظام الأوامر</th><th>نظام المراحل</th></tr></thead>
+        <tbody>
+          <tr><td>الإنتاج</td><td>متعدد ومختلف حسب طلب العميل</td><td>منتج واحد نمطي مستمر ومتجانس</td></tr>
+          <tr><td>تجميع التكلفة</td><td>على أمر إنتاجي</td><td>على المرحلة أو القسم</td></tr>
+          <tr><td>التقرير</td><td>قايمة تكلفة لكل أمر</td><td>تقرير تكلفة لكل مرحلة</td></tr>
+          <tr><td>البيع والإنتاج</td><td>البيع بيسبق الإنتاج</td><td>إنتاج للتخزين</td></tr>
+        </tbody>
+      </table>
+      <p>الاثنين بيتفقوا في الهدف (توزيع المواد والأجور والتكاليف الصناعية غير المباشرة، وتحديد تكلفة المنتج وتقييم المخزون) وفي نفس الحسابات الأساسية. والاختيار بينهم بيعتمد على طبيعة الصناعة ونوع المنتج.</p>
+
+      <h3>خصائص نظام المراحل</h3>
+      <ul class="clean">
+        <li>وحدات الإنتاج متماثلة ومتجانسة، كل وحدة بتاخد نفس القدر من عناصر التكلفة.</li>
+        <li>الإنتاج مستمر، فبيصلح تطبيق <b>مبدأ المتوسطات</b>.</li>
+        <li>التكاليف بتتجمّع على المراحل كل فترة.</li>
+        <li>تكلفة الوحدة = تكلفة المرحلة ÷ عدد الوحدات المتجانسة.</li>
+        <li>المخرجات بتقاس بالوحدات المستفيدة (المتجانسة) مش بالوحدات المنتجة.</li>
+      </ul>
+
+      <h3>أشكال التدفق</h3>
+      <ul class="clean">
+        <li><b>مراحل متتابعة:</b> كل وحدة تعدّي أ → ب → ج → مخزن الإنتاج التام. زي الغزل والنسيج: المواد الخام بتضاف في المرحلة الأولى غالبًا.</li>
+        <li><b>مراحل متوازية:</b> المنتج بيتصنّع في مسارات متوازية (أ و ب) وبعدين تتجمّع في مرحلة تالية. زي تجميع أجهزة الكمبيوتر.</li>
+        <li><b>مراحل التدفق المختار:</b> المسار بيتحدد حسب مواصفات المنتج. زي اللحوم: ذبح → تعبئة، أو ذبح → فرم → تعبئة.</li>
+      </ul>
+
+      <h3>الوحدات المتجانسة: قلب الموضوع</h3>
+      <p>الوحدة تحت التشغيل بنسبة إتمام 40% مش وحدة كاملة. هي استفادت من 40% من عناصر التكلفة، فبتُحسب على إنها <b>0.4 وحدة تامة</b>. الرقم اللي بيطلع اسمه الوحدات المتجانسة أو المستفيدة.</p>
+      <div class="fx">
+        <span class="lbl">القوانين</span>
+        <div class="eq">الوحدات المتجانسة <span class="op">=</span> الوحدات التامة <span class="op">+</span> (وحدات تحت التشغيل × نسبة الإتمام)
+          <small>متوسط تكلفة الوحدة المتجانسة = تكلفة المرحلة ÷ عدد الوحدات المتجانسة
+تكلفة الإنتاج التام = الوحدات التامة × تكلفة الوحدة المتجانسة</small></div>
+      </div>
+      <div class="note">المواد اللي بتضاف <b>بالكامل في بداية المرحلة</b> → نسبة إتمامها من المواد 100% حتى لو الوحدة لسه في أولها. ولو بتضاف في <b>النهاية</b> → نسبة الإتمام صفر. أما تكلفة التحويل فبتحسب بنسبة الإتمام الفعلية.</div>
+      <p>وعشان كده بنحسب متوسطين منفصلين: متوسط للمواد ومتوسط للتحويل، لأن كل واحد ليه عدد وحدات متجانسة مختلف.</p>
+
+      <h3>خطوات الشغل بالترتيب</h3>
+      <ol class="clean">
+        <li>حدد تكلفة كل مرحلة (مواد مباشرة + أجور مباشرة + تكاليف صناعية غير مباشرة).</li>
+        <li>حدد الوحدات المستفيدة أو المتجانسة.</li>
+        <li>احسب متوسط تكلفة الوحدة المتجانسة = تكلفة المرحلة ÷ الوحدات المتجانسة.</li>
+        <li>احسب تكلفة الإنتاج التام والمحوّل للمراحل التالية أو المخزن.</li>
+        <li>احسب تكلفة الإنتاج تحت التشغيل آخر الفترة (رصيد آخر الفترة للمرحلة).</li>
+        <li>صوّر حسابات المراحل كملخص لكل اللي فات.</li>
+      </ol>
+
+      <div class="rl">
+        <div class="ico">🧵</div>
+        <div class="bd"><b>من الواقع</b>مصنع بلاستيك بيعمل 10,000 زجاجة. 7,000 خلصوا وتعبّوا، و3,000 لسه في الماكينة. لو قسّمت تكلفة الشهر على 10,000 بس، هتطلع تكلفة الزجاجة أقل من الحقيقة، لأن الـ3,000 لسه ما استهلكوش كل التحويل. والـ7,000 التامة هتتحمل بتكلفة أقل، فتبيع على أساسها وتخسر من غير ما تعرف.</div>
+      </div>
+    </div>
+
+    <!-- VIZ 5 -->
+    <div class="viz" id="viz5">
+      <div class="vh">
+        <h4>من الوحدات الحقيقية للوحدات المتجانسة</h4>
+        <div class="hint">10,000 بدأ · 7,000 خلصوا<br>3,000 تحت التشغيل</div>
+      </div>
+      <svg class="dg" id="dg5" viewBox="0 0 360 300" role="img" aria-label="رسم متحرك يوضح تحويل الإنتاج تحت التشغيل إلى وحدات متجانسة">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="rgba(255,255,255,.45)"/>
+          </marker>
+          <linearGradient id="gv" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#22c58b"/><stop offset="1" stop-color="#7be0b8"/>
+          </linearGradient>
+        </defs>
+
+        <!-- pipeline -->
+        <g id="p5">
+          <rect x="252" y="12" width="100" height="52" rx="12" fill="rgba(124,92,255,.2)" stroke="rgba(124,92,255,.7)"/>
+          <text x="302" y="34" style="font-size:11.5px;font-weight:700">مرحلة (أ)</text>
+          <text x="302" y="50" class="mut" style="font-size:10px">بدأ 10,000</text>
+          <rect x="130" y="12" width="100" height="52" rx="12" fill="rgba(124,92,255,.14)" stroke="rgba(124,92,255,.5)"/>
+          <text x="180" y="34" style="font-size:11.5px;font-weight:700">مرحلة (ب)</text>
+          <text x="180" y="50" class="mut" style="font-size:10px">مستلمة 7,000</text>
+          <rect x="8" y="12" width="100" height="52" rx="12" fill="rgba(34,197,139,.14)" stroke="rgba(34,197,139,.55)"/>
+          <text x="58" y="34" style="font-size:11.5px;font-weight:700">إنتاج تام</text>
+          <text x="58" y="50" class="mut" style="font-size:10px">7,000</text>
+          <line x1="250" y1="38" x2="234" y2="38" class="ln" marker-end="url(#ah)"/>
+          <line x1="128" y1="38" x2="112" y2="38" class="ln" marker-end="url(#ah)"/>
+        </g>
+
+        <!-- total units bar -->
+        <text x="352" y="92" style="text-anchor:start;font-size:10.5px;fill:#9aa6d0">10,000 وحدة بدأ بها الإنتاج</text>
+        <rect x="8" y="98" width="344" height="34" rx="9" fill="rgba(255,255,255,.06)"/>
+        <rect id="w5a1" x="111.2" y="98" width="0" height="34" rx="9" fill="url(#gv)"/>
+        <rect id="w5a2" x="8" y="98" width="0" height="34" rx="9" fill="rgba(255,200,87,.55)"/>
+        <text x="240" y="120" style="text-anchor:middle;font-size:10.5px;font-weight:700">7,000 تام</text>
+        <text x="58" y="120" style="text-anchor:middle;font-size:9.5px;font-weight:700;fill:#1a1400">3,000</text>
+
+        <!-- materials row -->
+        <text x="352" y="158" style="text-anchor:start;font-size:10.5px;fill:#2fd4ff">المواد المباشرة ← 9,100 وحدة متجانسة</text>
+        <rect x="8" y="164" width="344" height="26" rx="8" fill="rgba(255,255,255,.05)"/>
+        <rect id="w5m1" x="111.2" y="164" width="0" height="26" rx="8" fill="rgba(34,197,139,.75)"/>
+        <rect id="w5m2" x="38.96" y="164" width="0" height="26" rx="8" fill="rgba(255,200,87,.7)"/>
+        <text x="240" y="181" style="text-anchor:middle;font-size:10px;font-weight:700">7,000</text>
+        <text x="75" y="181" style="text-anchor:middle;font-size:9.5px;font-weight:700;fill:#1a1400">2,100</text>
+
+        <!-- conversion row -->
+        <text x="352" y="212" style="text-anchor:start;font-size:10.5px;fill:#2fd4ff">تكلفة التحويل ← 8,500 وحدة متجانسة</text>
+        <rect x="8" y="218" width="344" height="26" rx="8" fill="rgba(255,255,255,.05)"/>
+        <rect id="w5c1" x="111.2" y="218" width="0" height="26" rx="8" fill="rgba(34,197,139,.75)"/>
+        <rect id="w5c2" x="59.6" y="218" width="0" height="26" rx="8" fill="rgba(255,200,87,.7)"/>
+        <text x="240" y="235" style="text-anchor:middle;font-size:10px;font-weight:700">7,000</text>
+        <text x="85" y="235" style="text-anchor:middle;font-size:9.5px;font-weight:700;fill:#1a1400">1,500</text>
+
+        <text x="352" y="266" style="text-anchor:start;font-size:9.5px;fill:#9aa6d0">المواد: 70% إتمام · التحويل: 50% إتمام</text>
+        <text x="352" y="284" style="text-anchor:start;font-size:9.5px;fill:#9aa6d0">الوحدات تحت التشغيل: 3,000</text>
+      </svg>
+      <div class="readouts">
+        <div class="ro c"><span>متوسط وحدة المواد</span><b id="r5m">5.00</b></div>
+        <div class="ro c"><span>متوسط وحدة التحويل</span><b id="r5c">4.00</b></div>
+        <div class="ro g"><span>تكلفة الإنتاج التام</span><b id="r5f">63,000</b></div>
+        <div class="ro y"><span>تكلفة تحت التشغيل</span><b id="r5w">16,500</b></div>
+      </div>
+    </div>
+
+    <!-- SOLVED 5 -->
+    <div class="card solved" id="s5">
+      <div class="sh"><span class="tag">مسألة محلولة</span><h4>تقرير تكلفة مرحلة</h4></div>
+      <p class="qtext">المرحلة (أ): بدأ الإنتاج بـ<b>10,000</b> وحدة، تم منها <b>7,000</b>، وبقي <b>3,000</b> تحت التشغيل بنسبة إتمام <b>70%</b> من المواد و<b>50%</b> من التحويل. تكلفة الفترة: مواد مباشرة <b>45,500</b> جنيه، وتكلفة تحويل <b>34,000</b> جنيه.</p>
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div class="sb"><b>الوحدات المتجانسة للمواد</b> = التام + (تحت التشغيل × 70%).<span class="calc">7,000 + (3,000 × 70%) = 7,000 + 2,100 = 9,100</span></div></div>
+        <div class="step"><div class="sn">2</div><div class="sb"><b>الوحدات المتجانسة للتحويل</b> = التام + (تحت التشغيل × 50%).<span class="calc">7,000 + (3,000 × 50%) = 7,000 + 1,500 = 8,500</span></div></div>
+        <div class="step"><div class="sn">3</div><div class="sb"><b>متوسط تكلفة الوحدة المتجانسة</b> لكل عنصر.<span class="calc">مواد: 45,500 ÷ 9,100 = 5 · تحويل: 34,000 ÷ 8,500 = 4</span></div></div>
+        <div class="step"><div class="sn">4</div><div class="sb"><b>تكلفة الإنتاج التام</b> (7,000 × 9).<span class="calc">7,000 × 5 = 35,000 + 7,000 × 4 = 28,000 → 63,000</span></div></div>
+        <div class="step"><div class="sn">5</div><div class="sb"><b>تكلفة الإنتاج تحت التشغيل</b> (بالوحدات المتجانسة لكل عنصر).<span class="calc">2,100 × 5 = 10,500 + 1,500 × 4 = 6,000 → 16,500</span></div></div>
+        <div class="step"><div class="sn">6</div><div class="sb"><b>المراجعة:</b> تام + تحت التشغيل = تكلفة المرحلة.<span class="calc">63,000 + 16,500 = 79,500 = 45,500 + 34,000 ✔</span></div></div>
+      </div>
+      <div class="ans"><b>الإجابة:</b> تكلفة الإنتاج التام 63,000 جنيه، وتكلفة الإنتاج تحت التشغيل 16,500 جنيه، والإجمالي 79,500 جنيه. متوسط الوحدة المتجانسة 5 جنيه للمواد و4 جنيه للتحويل.</div>
+      <div class="sbtns">
+        <button class="btn" data-step="s5">الخطوة الجاية</button>
+        <button class="btn ghost" data-all="s5">اعرض الحل كله</button>
+      </div>
+    </div>
+
+    <!-- QUIZ 5 -->
+    <div class="card quiz">
+      <h3>من الامتحان</h3>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد</span>إذا كان هناك 3,000 وحدة تحت التشغيل آخر الفترة بنسبة إتمام 40%، فإن عدد الوحدات المتجانسة يساوي:</div>
+        <div class="opts">
+          <button class="opt">3,000 وحدة</button>
+          <button class="opt" data-c="1">1,200 وحدة</button>
+          <button class="opt">1,800 وحدة</button>
+          <button class="opt">750 وحدة</button>
+        </div>
+        <div class="exp"><b>صح.</b> 3,000 × 40% = 1,200 وحدة. نسبة الإتمام بتعبّر عن مقدار استفادة الوحدة من عناصر التكلفة.</div>
+      </div>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد</span>إذا أضيفت المواد المباشرة بالكامل في بداية المرحلة، فإن نسبة إتمام الإنتاج تحت التشغيل من المواد تكون:</div>
+        <div class="opts">
+          <button class="opt" data-c="1">100%</button>
+          <button class="opt">0%</button>
+          <button class="opt">50%</button>
+          <button class="opt">حسب سياسة الإضافة</button>
+        </div>
+        <div class="exp"><b>صح.</b> الإضافة الكاملة في البداية معناها إن الوحدة استفادت من المواد بالكامل. الإضافة في النهاية = 0%، والإضافة التدريجية بتحسب بدرجة الإتمام.</div>
+      </div>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد · صعب</span>في المراحل المتتابعة، تكلفة المرحلة السابقة التي تنتقل إلى المرحلة اللاحقة:</div>
+        <div class="opts">
+          <button class="opt">تستبعد من تكلفة المرحلة اللاحقة تمامًا</button>
+          <button class="opt">تحمل على قائمة الدخل كتكلفة فترة</button>
+          <button class="opt">توزع على مراكز الخدمات الإنتاجية</button>
+          <button class="opt" data-c="1">تعد عنصرًا من عناصر تكلفة المرحلة اللاحقة</button>
+        </div>
+        <div class="exp"><b>صح.</b> في المراحل المتتابعة الوحدات التامة بتنتقل للمرحلة اللي بعدها، والتكلفة المحوّلة (المستلمة) بتبقى عنصر من عناصر تكلفة المرحلة اللاحقة.</div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= UNIT 6 ================= -->
+  <section class="unit" id="u6">
+    <div class="uhead">
+      <div class="unum">٦</div>
+      <div><h2>التكلفة على أساس النشاط (ABC)<span class="small">الوحدة السادسة · ص ١٥١–١٦٤ من الكتاب</span></h2></div>
+    </div>
+
+    <div class="idea rv"><b>الفكرة في سطر:</b> المنتجات مش بتستهلك التكاليف غير المباشرة مباشرة، هي بتستهلك <b>أنشطة</b>، والأنشطة هي اللي بتستهلك الموارد. فبدل ما توزّع بمعدل واحد، توزّع بمعدل لكل نشاط على حدة، وكل نشاط ليه <b>مسبب تكلفة</b> بيقيسه.</div>
+
+    <div class="card rv">
+      <h3>المشكلة اللي النظام ده اتعمل عشانها</h3>
+      <p>في النظام التقليدي بتوزّع التكاليف غير المباشرة كلها بمعدل واحد، غالبًا ساعات العمل أو ساعات الآلات. النتيجة إن المنتج البسيط اللي بيتصنّع بكميات كبيرة بيتحمّل بتكاليف مش بتاعته، والمنتج المعقّد اللي بكميات صغيرة بيتحمّل بأقل من حقيقته. المنتج التاني يبان رابح وهو خاسر، فتبيع أكتر وتخسر أكتر.</p>
+      <p>ظهر النظام في أواخر الثمانينيات (1987) على إيد Kaplan وCooper، بعد ما بدأت الانتقادات للنظم التقليدية. أول استخدام للمصطلح كان سنة 1971 على إيد Stautbus، وقبله في 1963 كانت شركة General Electric عملت فريق لدراسة النمو المتتابع للتكاليف غير المباشرة.</p>
+
+      <h3>خطوات عمل النظام (ثلاث مراحل)</h3>
+      <ol class="clean">
+        <li><b>مرحلة إدارة النشاط:</b> مبنية على مفهوم سلسلة القيمة — استبعاد الأنشطة اللي ما تضيفش قيمة، وتحسين الأنشطة اللي تضيف قيمة.</li>
+        <li><b>مرحلة محاسبة تكاليف الأنشطة:</b> تحديد مسببات التكلفة وربطها بالأنشطة، بهدف خفض التكلفة.</li>
+        <li><b>مرحلة نظام التكلفة:</b> تخصيص التكاليف الإضافية على الأنشطة ثم على المنتجات بمسبباتها، بدقة أعلى من النظام التقليدي.</li>
+      </ol>
+      <div class="fx">
+        <span class="lbl">قانون التخصيص</span>
+        <div class="eq">معدل التخصيص <span class="op">=</span> تكلفة النشاط ÷ إجمالي مسبب التكلفة
+          <small>التكلفة المخصصة للمنتج = نصيب المنتج من المسبب × معدل التخصيص</small></div>
+      </div>
+
+      <h3>مسبب التكلفة: إيه اللي ينفع؟</h3>
+      <p>المسبب لازم يكون له علاقة سببية حقيقية بالنشاط، ويكون قابل للقياس. أمثلة واضحة: عدد مرات تجهيز الآلات، عدد مرات الفحص، عدد مرات المناولة، ساعات تشغيل الآلات. أما إهلاك المباني العامة أو التأمين عليها أو الضريبة السنوية عليها، فدي صعب ربطها بمسبب مباشر، وبيفضل فيها جزء من التخصيص العشوائي.</p>
+
+      <h3>المزايا</h3>
+      <ul class="clean">
+        <li>عدد أكبر من مسببات التكلفة → معلومات أدق عن تكلفة المنتج.</li>
+        <li>معلومات عن الأنشطة وتكاليفها تساعد في قرارات خفض التكلفة.</li>
+        <li>تحديد المسؤول عن التكاليف غير المباشرة، فرقابة أفضل عليها.</li>
+        <li>تسعير أدق، ومعرفة جدوى كل نشاط، وإلغاء الأنشطة عديمة القيمة.</li>
+      </ul>
+      <h3>العيوب</h3>
+      <ul class="clean">
+        <li>هو تطوير للنظم التقليدية مش قطيعة كاملة معاها، ولسه معتمد على علاقة السببية.</li>
+        <li>كفاءة النظام متوقفة على الاختيار السليم لمسبب التكلفة، وده مش سهل.</li>
+        <li>تطبيقه مكلّف: خبراء، تدريب، وقت — فلازم موازنة بين التكلفة والمنفعة.</li>
+        <li>مش بيقضي نهائيًا على التخصيص العشوائي (زي إهلاك المباني العامة).</li>
+        <li>صعوبة تحديد أنشطة المنشأة بدقة ووضوح.</li>
+      </ul>
+      <div class="note">نقطة الامتحان: ABC بيستخدم <b>عدد أكبر</b> من مسببات التكلفة، ومش مسبب واحد عام. والأساس الواحد العام ده سمة النظم التقليدية.</div>
+
+      <div class="rl">
+        <div class="ico">🍞</div>
+        <div class="bd"><b>من الواقع</b>مخبز بيعمل نوعين: عيش سادة بكميات كبيرة، وكيك مناسبات بكميات صغيرة. لو وزّعت تكاليف التجهيز والتنظيف على أساس عدد الأرغفة، العيش هيشيل نصيب الأسد، مع إن الكيك هو اللي بيتطلب تجهيز الماكينة 40 مرة في اليوم. ABC بيقول: وزّع التجهيز على <b>عدد مرات التجهيز</b>، وساعتها هتكتشف إن الكيك هو اللي مش رابح.</div>
+      </div>
+    </div>
+
+    <!-- VIZ 6 -->
+    <div class="viz" id="viz6">
+      <div class="vh">
+        <h4>الموارد ← الأنشطة ← المنتجات</h4>
+        <div class="hint">كل نشاط بمسببه ومعدله<br>وقارن بالطريقة التقليدية</div>
+      </div>
+      <svg class="dg" id="dg6" viewBox="0 0 360 340" role="img" aria-label="رسم متحرك يوضح تخصيص التكاليف غير المباشرة على الأنشطة ثم على المنتجات">
+        <defs>
+          <marker id="ah6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="rgba(255,255,255,.4)"/>
+          </marker>
+        </defs>
+
+        <rect x="96" y="6" width="168" height="52" rx="13" fill="rgba(124,92,255,.18)" stroke="rgba(124,92,255,.65)"/>
+        <text x="180" y="27" style="font-size:11px;font-weight:700">التكاليف غير المباشرة</text>
+        <text x="180" y="46" style="font-size:14px;font-weight:800;fill:#ffc857">300,000 جنيه</text>
+
+        <path class="flow" d="M180,58 L180,72 M62,72 L298,72"/>
+        <line x1="62" y1="72" x2="62" y2="88" class="flow" marker-end="url(#ah6)"/>
+        <line x1="180" y1="72" x2="180" y2="88" class="flow" marker-end="url(#ah6)"/>
+        <line x1="298" y1="72" x2="298" y2="88" class="flow" marker-end="url(#ah6)"/>
+
+        <rect x="8" y="92" width="108" height="72" rx="11" fill="rgba(47,212,255,.13)" stroke="rgba(47,212,255,.5)"/>
+        <text x="62" y="110" style="font-size:10.5px;font-weight:700">تجهيز الآلات</text>
+        <text x="62" y="127" style="font-size:8.5px;direction:ltr;fill:#cfe0ff">120,000 ÷ 120 = 1,000</text>
+        <text x="62" y="144" class="mut" style="font-size:8.5px">المسبب: 120 مرة تجهيز</text>
+
+        <rect x="126" y="92" width="108" height="72" rx="11" fill="rgba(47,212,255,.13)" stroke="rgba(47,212,255,.5)"/>
+        <text x="180" y="110" style="font-size:10.5px;font-weight:700">الفحص</text>
+        <text x="180" y="127" style="font-size:8.5px;direction:ltr;fill:#cfe0ff">80,000 ÷ 200 = 400</text>
+        <text x="180" y="144" class="mut" style="font-size:8.5px">المسبب: 200 مرة فحص</text>
+
+        <rect x="244" y="92" width="108" height="72" rx="11" fill="rgba(47,212,255,.13)" stroke="rgba(47,212,255,.5)"/>
+        <text x="298" y="110" style="font-size:10.5px;font-weight:700">تشغيل الآلات</text>
+        <text x="298" y="127" style="font-size:8.5px;direction:ltr;fill:#cfe0ff">100,000 ÷ 10,000 = 10</text>
+        <text x="298" y="144" class="mut" style="font-size:8.5px">المسبب: 10,000 ساعة</text>
+
+        <path class="flow" d="M62,164 L62,182 M180,164 L180,182 M298,164 L298,182 M62,182 L298,182"/>
+        <line x1="110" y1="182" x2="110" y2="198" class="flow" marker-end="url(#ah6)"/>
+        <line x1="270" y1="182" x2="270" y2="198" class="flow" marker-end="url(#ah6)"/>
+
+        <rect x="35" y="202" width="150" height="62" rx="12" fill="rgba(34,197,139,.15)" stroke="rgba(34,197,139,.55)"/>
+        <text x="110" y="221" style="font-size:10.5px;font-weight:700">منتج أ · 1,000 وحدة</text>
+        <text x="110" y="238" class="mut" style="font-size:9px">144,000 جنيه</text>
+        <text x="110" y="254" style="font-size:12px;font-weight:800;fill:#22c58b">144 جنيه/وحدة</text>
+
+        <rect x="195" y="202" width="150" height="62" rx="12" fill="rgba(255,200,87,.14)" stroke="rgba(255,200,87,.55)"/>
+        <text x="270" y="221" style="font-size:10.5px;font-weight:700">منتج ب · 400 وحدة</text>
+        <text x="270" y="238" class="mut" style="font-size:9px">156,000 جنيه</text>
+        <text x="270" y="254" style="font-size:12px;font-weight:800;fill:#ffc857">390 جنيه/وحدة</text>
+
+        <text x="180" y="292" style="font-size:9.5px;fill:#9aa6d0">المنتجات تستهلك أنشطة · والأنشطة تستهلك الموارد</text>
+        <text x="180" y="310" style="font-size:9.5px;fill:#9aa6d0">التوزيع على مسببات الأنشطة، مش على أساس واحد</text>
+      </svg>
+
+      <h4 style="margin:16px 0 8px;font-size:13px;color:var(--mut)">تكلفة الوحدة (جنيه): تقليدي مقابل ABC</h4>
+      <div class="bars" id="bars6">
+        <div class="brow" style="grid-template-columns:64px 1fr 44px">
+          <span class="nm">أ · تقليدي</span>
+          <span class="tr"><i data-w="60" style="background:linear-gradient(90deg,#ff5470,#ff8fa1)"></i></span>
+          <span class="vl">240</span>
+        </div>
+        <div class="brow" style="grid-template-columns:64px 1fr 44px">
+          <span class="nm">أ · ABC</span>
+          <span class="tr"><i data-w="36" class="g"></i></span>
+          <span class="vl">144</span>
+        </div>
+        <div class="brow" style="grid-template-columns:64px 1fr 44px">
+          <span class="nm">ب · تقليدي</span>
+          <span class="tr"><i data-w="37.5" style="background:linear-gradient(90deg,#ff5470,#ff8fa1)"></i></span>
+          <span class="vl">150</span>
+        </div>
+        <div class="brow" style="grid-template-columns:64px 1fr 44px">
+          <span class="nm">ب · ABC</span>
+          <span class="tr"><i data-w="97.5" class="y"></i></span>
+          <span class="vl">390</span>
+        </div>
+      </div>
+      <p style="font-size:12.5px;color:var(--mut);margin:10px 0 0">الطريقة التقليدية حمّلت منتج أ فوق حقيقته بـ96 جنيه للوحدة، وخفّفت عن منتج ب 240 جنيه. ده «تشويه التكلفة» اللي ABC بيصححه.</p>
+    </div>
+
+    <!-- SOLVED 6 -->
+    <div class="card solved" id="s6">
+      <div class="sh"><span class="tag">مسألة محلولة</span><h4>توزيع التكاليف غير المباشرة بطريقة ABC</h4></div>
+      <p class="qtext">منشأة بتنتج <b>منتج أ: 1,000 وحدة</b> و<b>منتج ب: 400 وحدة</b>. التكاليف غير المباشرة: تجهيز <b>120,000</b> جنيه (120 مرة تجهيز: 40 لأ و80 لب)، فحص <b>80,000</b> جنيه (200 مرة: 60 لأ و140 لب)، تشغيل آلات <b>100,000</b> جنيه (10,000 ساعة: 8,000 لأ و2,000 لب). <b>المطلوب:</b> تكلفة الوحدة من التكاليف غير المباشرة بطريقة ABC، ومقارنتها بالتقليدية على أساس ساعات الآلات.</p>
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div class="sb"><b>معدل تجهيز الآلات</b> = تكلفة النشاط ÷ عدد مرات التجهيز.<span class="calc">120,000 ÷ 120 = 1,000 جنيه/مرة</span></div></div>
+        <div class="step"><div class="sn">2</div><div class="sb"><b>معدل الفحص</b> ومعدل تشغيل الآلات.<span class="calc">80,000 ÷ 200 = 400 · 100,000 ÷ 10,000 = 10</span></div></div>
+        <div class="step"><div class="sn">3</div><div class="sb"><b>تخصيص المنتج أ.</b><span class="calc">(40×1,000) + (60×400) + (8,000×10) = 40,000 + 24,000 + 80,000 = 144,000</span></div></div>
+        <div class="step"><div class="sn">4</div><div class="sb"><b>تخصيص المنتج ب.</b><span class="calc">(80×1,000) + (140×400) + (2,000×10) = 80,000 + 56,000 + 20,000 = 156,000</span></div></div>
+        <div class="step"><div class="sn">5</div><div class="sb"><b>تكلفة الوحدة بطريقة ABC.</b><span class="calc">أ: 144,000 ÷ 1,000 = 144 · ب: 156,000 ÷ 400 = 390</span></div></div>
+        <div class="step"><div class="sn">6</div><div class="sb"><b>الطريقة التقليدية</b> بمعدل واحد على ساعات الآلات.<span class="calc">300,000 ÷ 10,000 = 30/ساعة → أ: 240,000 ÷ 1,000 = 240 · ب: 60,000 ÷ 400 = 150</span></div></div>
+      </div>
+      <div class="ans"><b>الإجابة:</b> بطريقة ABC منتج أ = 144 جنيه للوحدة ومنتج ب = 390. بالطريقة التقليدية أ = 240 وب = 150. التقليدية بالغت في تكلفة أ بـ96 جنيه وقلّلت تكلفة ب بـ240 جنيه، وده اللي بيخلي القرارات التسعيرية غلط.</div>
+      <div class="sbtns">
+        <button class="btn" data-step="s6">الخطوة الجاية</button>
+        <button class="btn ghost" data-all="s6">اعرض الحل كله</button>
+      </div>
+    </div>
+
+    <!-- QUIZ 6 -->
+    <div class="card quiz">
+      <h3>من الامتحان</h3>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد</span>معدل التخصيص للنشاط في نظام ABC يساوي:</div>
+        <div class="opts">
+          <button class="opt">إجمالي مسبب التكلفة ÷ تكلفة النشاط</button>
+          <button class="opt">تكلفة النشاط ÷ عدد المنتجات</button>
+          <button class="opt" data-c="1">تكلفة النشاط ÷ إجمالي مسبب التكلفة</button>
+          <button class="opt">تكلفة النشاط × إجمالي مسبب التكلفة</button>
+        </div>
+        <div class="exp"><b>صح.</b> المعدل = تكلفة النشاط ÷ إجمالي مسبب التكلفة، وبعدين تضرب نصيب المنتج من المسبب في المعدل.</div>
+      </div>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد · صعب</span>أول مراحل عمل نظام ABC هي:</div>
+        <div class="opts">
+          <button class="opt">محاسبة تكاليف الأنشطة وتحديد مسبباتها</button>
+          <button class="opt" data-c="1">إدارة النشاط المرتكزة على سلسلة القيمة</button>
+          <button class="opt">تخصيص التكاليف الإضافية عبر مسبباتها</button>
+          <button class="opt">تصوير حسابات مراقبة المراحل الإنتاجية</button>
+        </div>
+        <div class="exp"><b>صح.</b> التلات مراحل بالترتيب: إدارة النشاط على سلسلة القيمة، ثم محاسبة تكاليف الأنشطة وتحديد المسببات، ثم التخصيص الفعلي.</div>
+      </div>
+      <div class="qz">
+        <div class="qq"><span>اختيار من متعدد · صعب</span>أي التكاليف غير المباشرة يصعب ربطها بمسبب تكلفة مباشر في نظام ABC؟</div>
+        <div class="opts">
+          <button class="opt">عدد مرات تجهيز الآلات</button>
+          <button class="opt">عدد مرات فحص المنتجات</button>
+          <button class="opt" data-c="1">إهلاك المباني العامة والضرائب</button>
+          <button class="opt">ساعات تشغيل الآلات في الإنتاج</button>
+        </div>
+        <div class="exp"><b>صح.</b> إهلاك أو تأمين أو ضرائب المباني العامة مالها مسبب مباشر واضح، فبيفضل فيها جزء من التخصيص العشوائي — وده أحد عيوب النظام.</div>
+      </div>
+      <div class="qz">
+        <div class="qq"><span>صح أو خطأ</span>يعتمد نظام ABC على مسبب تكلفة واحد عام لجميع التكاليف غير المباشرة.</div>
+        <div class="opts">
+          <button class="opt">صح</button>
+          <button class="opt" data-c="1">خطأ</button>
+        </div>
+        <div class="exp"><b>خطأ.</b> النظام بيستخدم عددًا أكبر من مسببات التكلفة، وده اللي بيزود دقة القياس. المسبب الواحد العام سمة النظم التقليدية.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>مبادئ محاسبة التكاليف</b> · ست وحدات في صفحة واحدة</p>
+    <p>المحتوى مبني على كتاب <b>مبادئ محاسبة التكاليف</b> للدكتورة أماني محمد الملجي (المعهد العالي للسياحة والفنادق والحاسب الآلي)، ومسائل وأسئلة المادة.</p>
+    <p style="opacity:.7">الأرقام في الرسومات توضيحية لشرح الفكرة، ومش مقتبسة حرفيًا من الكتاب.</p>
+    <div class="top"><a class="btn ghost" href="#top" style="font-size:13px;padding:9px 16px">ارجع للفهرس ↑</a></div>
+  </footer>
+</div>
+<script>
+(function(){
+"use strict";
+var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function(s,r){ return (r||document).querySelector(s); };
+var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+function nf(n,d){ d=d||0; return Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function ease(t){ return 1-Math.pow(1-t,3); }
+
+/* ---------- reveal on scroll ---------- */
+var rv = $$('.rv');
+if('IntersectionObserver' in window && !REDUCE){
+  var ioRv = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('show'); ioRv.unobserve(e.target); } });
+  },{threshold:0.06, rootMargin:'0px 0px -30px 0px'});
+  rv.forEach(function(el,i){ el.style.setProperty('--d', (i%3)*0.05+'s'); ioRv.observe(el); });
+} else {
+  rv.forEach(function(el){ el.classList.add('show'); });
+}
+
+/* ---------- progress + active nav ---------- */
+var bar = $('#bar'), navLinks = $$('#navrow a');
+var secs = ['u1','u2','u3','u4','u5','u6'].map(function(id){ return document.getElementById(id); });
+var ticking = false;
+function onScroll(){
+  if(ticking) return; ticking = true;
+  requestAnimationFrame(function(){
+    var st = window.pageYOffset || document.documentElement.scrollTop;
+    var hgt = document.documentElement.scrollHeight - window.innerHeight;
+    if(bar) bar.style.width = (hgt>0 ? Math.min(100, Math.max(0, st/hgt*100)) : 0) + '%';
+    var cur = 'top';
+    for(var i=0;i<secs.length;i++){
+      if(secs[i] && secs[i].getBoundingClientRect().top <= 160) cur = secs[i].id;
+    }
+    navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-u')===cur); });
+    ticking = false;
+  });
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* ---------- canvas helpers ---------- */
+function fit(cv){
+  var dpr = Math.min(window.devicePixelRatio||1, 2);
+  var w = cv.clientWidth, h = cv.clientHeight;
+  if(cv.width !== Math.round(w*dpr) || cv.height !== Math.round(h*dpr)){
+    cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+  }
+  var ctx = cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  return {ctx:ctx, w:w, h:h};
+}
+function line(ctx,x1,y1,x2,y2,color,wd,dash){
+  ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=wd||2;
+  if(dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.restore();
+}
+function dot(ctx,x,y,r,color){
+  ctx.save(); ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='rgba(11,16,32,.9)'; ctx.lineWidth=2; ctx.stroke(); ctx.restore();
+}
+function setTxt(id,v){ var el=document.getElementById(id); if(el && el.textContent!==v) el.textContent=v; }
+
+var charts = [], running = false;
+function loop(){
+  var active = false;
+  for(var i=0;i<charts.length;i++){
+    var c = charts[i];
+    if(!c.visible) continue;
+    if(c.step()) active = true;
+    c.draw();
+  }
+  if(active) requestAnimationFrame(loop); else running = false;
+}
+function wake(){ if(!running){ running = true; requestAnimationFrame(loop); } }
+
+/* ================= CHART 2 : cost behaviour ================= */
+(function(){
+  var cv = $('#cv2'); if(!cv) return;
+  var MAXU=4000, MAXY=16000, VC=3, FC=4000;
+  var st = {v:0, p:0}, tgt = {v:1000};
+  function draw(){
+    var f = fit(cv), ctx=f.ctx, w=f.w, h=f.h;
+    var L=48, R=14, T=40, B=30;
+    function X(u){ return L + (u/MAXU)*(w-L-R); }
+    function Y(v){ return h-B - (v/MAXY)*(h-T-B); }
+    ctx.font='10px system-ui,Tahoma,Arial'; ctx.textBaseline='middle';
+    for(var i=0;i<=4;i++){
+      var val = MAXY*i/4, yy = Y(val);
+      ctx.strokeStyle='rgba(255,255,255,.07)'; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(L,yy); ctx.lineTo(w-R,yy); ctx.stroke();
+      ctx.textAlign='right'; ctx.fillStyle='#7f8ab3'; ctx.fillText(nf(val), L-7, yy);
+    }
+    ctx.textAlign='center';
+    for(var u=0;u<=MAXU;u+=1000){ ctx.fillStyle='#7f8ab3'; ctx.fillText(nf(u), X(u), h-B+13); }
+
+    ctx.save(); ctx.beginPath(); ctx.rect(L-2, T-14, (w-L-R+4)*st.p, h); ctx.clip();
+    line(ctx, X(0), Y(0), X(MAXU), Y(MAXU*VC), 'rgba(167,139,250,.95)', 2.2);
+    line(ctx, X(0), Y(FC), X(MAXU), Y(FC+MAXU*VC), 'rgba(47,212,255,.95)', 2.6);
+    line(ctx, X(0), Y(FC), X(MAXU), Y(FC), 'rgba(255,200,87,.9)', 1.8, [5,5]);
+    ctx.restore();
+
+    var lg=[['التكلفة الكلية','#2fd4ff'],['المتغيرة','#a78bfa'],['الثابتة','#ffc857']];
+    ctx.font='9.5px system-ui,Tahoma,Arial'; ctx.textAlign='right';
+    var lx=w-R;
+    for(var j=0;j<lg.length;j++){
+      var tw=ctx.measureText(lg[j][0]).width;
+      ctx.fillStyle=lg[j][1];
+      ctx.beginPath(); ctx.arc(lx-3,14,3.2,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#b9c3e6'; ctx.fillText(lg[j][0], lx-11, 14);
+      lx -= (tw+24);
+    }
+
+    var vx = X(st.v), vy = Y(FC+st.v*VC);
+    line(ctx, vx, Y(0), vx, vy, 'rgba(255,255,255,.35)', 1.2, [3,4]);
+    dot(ctx, vx, vy, 5, '#2fd4ff');
+
+    var tv = st.v*VC, tt = tv+FC, per = st.v>0 ? tt/st.v : 0;
+    setTxt('r2v', nf(tv));
+    setTxt('r2f', nf(FC));
+    setTxt('r2t', nf(tt));
+    setTxt('r2u', nf(per,2));
+    setTxt('r2uv', nf(VC,2));
+    setTxt('r2uf', nf(st.v>0?FC/st.v:0,2));
+    setTxt('r2half', nf(st.v>0?FC/(st.v*2):0,2));
+    setTxt('v2lbl', nf(Math.round(st.v/10)*10));
+    var fx = st.v>0 ? (FC/st.v)/per*100 : 0;
+    var fu = document.getElementById('ubarFix'), vu = document.getElementById('ubarVar');
+    if(fu) fu.style.width = fx.toFixed(1)+'%';
+    if(vu) vu.style.width = (100-fx).toFixed(1)+'%';
+  }
+  charts.push({
+    visible:false,
+    draw:draw,
+    step:function(){
+      var m=false;
+      if(Math.abs(st.v-tgt.v)>0.5){ st.v += (tgt.v-st.v)*0.16; m=true; } else st.v = tgt.v;
+      if(st.p<1){ st.p = Math.min(1, st.p+0.05); m=true; }
+      return m;
+    },
+    start:function(){ this.visible=true; if(REDUCE){ st.p=1; st.v=tgt.v; } draw(); wake(); }
+  });
+  var inp = $('#v2');
+  if(inp) inp.addEventListener('input', function(){ tgt.v = +inp.value; wake(); });
+})();
+
+/* ================= CHART 3 : three theories ================= */
+(function(){
+  var cv = $('#cv3'); if(!cv) return;
+  var DM=12, DL=10, VOH=6, BASE=28, FC=100000, CAP=5000, MAX=80;
+  var st = {prod:0, p:0}, tgt = {prod:4000};
+  function draw(){
+    var f = fit(cv), ctx=f.ctx, w=f.w, h=f.h;
+    var base = h-40, top = 34;
+    function H(v){ return Math.max(0, Math.min(1, v/MAX))*(base-top); }
+    var va = BASE + FC/Math.max(1,st.prod);
+    var vb = BASE;
+    var vc = BASE + FC/CAP;
+    var vals = [va, vb, vc];
+    var names = ['الإجمالية','المتغيرة','المستغلة'];
+    var cols = ['#a78bfa','#7c5cff','#2fd4ff'];
+    var bw = Math.min(70, (w-28)/3-16), gap = ((w-28)-3*bw)/2;
+    var xs = [w-14-bw, w-14-2*bw-gap, w-14-3*bw-2*gap];
+
+    ctx.strokeStyle='rgba(255,255,255,.07)'; ctx.lineWidth=1;
+    for(var g=0; g<=4; g++){
+      var yy = base - H(MAX)*g/4;
+      ctx.beginPath(); ctx.moveTo(36,yy); ctx.lineTo(w-10,yy); ctx.stroke();
+      ctx.fillStyle='#7f8ab3'; ctx.font='9.5px system-ui,Tahoma,Arial'; ctx.textAlign='left';
+      ctx.fillText(nf(MAX*g/4), 4, yy-4);
+    }
+    var baseY = base - H(BASE);
+    line(ctx, 36, baseY, w-10, baseY, 'rgba(34,197,139,.55)', 1.2, [4,4]);
+    ctx.textAlign='left'; ctx.fillStyle='#22c58b'; ctx.font='9.5px system-ui,Tahoma,Arial';
+    ctx.fillText('— —  المتغيرة 28 جنيه', 6, 12);
+
+    for(var i=0;i<3;i++){
+      var x = xs[i], total = vals[i]*st.p;
+      var hv = H(BASE)*st.p, hf = Math.max(0, (H(total)-H(BASE))*st.p);
+      if(hf>0.5){
+        ctx.fillStyle='rgba(255,200,87,.85)';
+        ctx.beginPath();
+        if(ctx.roundRect) ctx.roundRect(x, base-hv-hf, bw, hf, [6,6,0,0]); else ctx.rect(x, base-hv-hf, bw, hf);
+        ctx.fill();
+      }
+      ctx.fillStyle=cols[i];
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(x, base-hv, bw, hv, hf>0.5?[0,0,4,4]:[6,6,6,6]); else ctx.rect(x, base-hv, bw, hv);
+      ctx.fill();
+      ctx.textAlign='center';
+      ctx.fillStyle='#eef1ff'; ctx.font='bold 12.5px system-ui,Tahoma,Arial';
+      ctx.fillText(nf(total,0), x+bw/2, base-hv-hf-9);
+      ctx.fillStyle='#9aa6d0'; ctx.font='10.5px system-ui,Tahoma,Arial';
+      ctx.fillText(names[i], x+bw/2, base+15);
+    }
+    ctx.textAlign='right'; ctx.fillStyle='#7f8ab3'; ctx.font='9px system-ui,Tahoma,Arial';
+    ctx.fillText('جنيه / وحدة', w-12, h-6);
+
+    setTxt('r3a', nf(va,2));
+    setTxt('r3b', nf(vb,2));
+    setTxt('r3c', nf(vc,2));
+    setTxt('r3d', nf(FC*(1-st.prod/CAP)));
+    setTxt('v3lbl', nf(Math.round(st.prod/100)*100));
+  }
+  charts.push({
+    visible:false, draw:draw,
+    step:function(){
+      var m=false;
+      if(Math.abs(st.prod-tgt.prod)>1){ st.prod += (tgt.prod-st.prod)*0.16; m=true; } else st.prod=tgt.prod;
+      if(st.p<1){ st.p=Math.min(1, st.p+0.05); m=true; }
+      return m;
+    },
+    start:function(){ this.visible=true; if(REDUCE){ st.p=1; st.prod=tgt.prod; } draw(); wake(); }
+  });
+  var inp = $('#v3');
+  if(inp) inp.addEventListener('input', function(){ tgt.prod = +inp.value; wake(); });
+})();
+
+/* ================= CHART 4 : break-even ================= */
+(function(){
+  var cv = $('#cv4'); if(!cv) return;
+  var P=120, VC=75, MAXU=8000, MAXY=1000000, CM=45;
+  var st = {fc:0, vol:0, p:0}, tgt = {fc:180000, vol:6000};
+  function draw(){
+    var f = fit(cv), ctx=f.ctx, w=f.w, h=f.h;
+    var L=54, R=14, T=34, B=30;
+    function X(u){ return L + (u/MAXU)*(w-L-R); }
+    function Y(v){ return h-B - (v/MAXY)*(h-T-B); }
+    ctx.font='9.5px system-ui,Tahoma,Arial'; ctx.textBaseline='middle';
+    for(var i=0;i<=4;i++){
+      var val = MAXY*i/4, yy = Y(val);
+      ctx.strokeStyle='rgba(255,255,255,.07)'; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(L,yy); ctx.lineTo(w-R,yy); ctx.stroke();
+      ctx.textAlign='right'; ctx.fillStyle='#7f8ab3';
+      ctx.fillText(val===0 ? '0' : (val>=1000000 ? '1M' : nf(val/1000)+'k'), L-7, yy);
+    }
+    ctx.textAlign='center';
+    for(var u=0;u<=MAXU;u+=2000){ ctx.fillStyle='#7f8ab3'; ctx.fillText(nf(u), X(u), h-B+13); }
+
+    var bep = st.fc/CM;
+    if(bep < MAXU){
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(X(0), Y(st.fc)); ctx.lineTo(X(bep), Y(P*bep)); ctx.lineTo(X(0), Y(0)); ctx.closePath();
+      ctx.fillStyle='rgba(255,84,112,.12)'; ctx.fill();
+      ctx.restore();
+    }
+    var vv = Math.min(st.vol, MAXU);
+    if(vv>0 && bep<MAXU){
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(X(bep), Y(P*bep));
+      ctx.lineTo(X(vv), Y(P*vv));
+      ctx.lineTo(X(vv), Y(st.fc+VC*vv));
+      ctx.lineTo(X(bep), Y(st.fc+VC*bep));
+      ctx.closePath();
+      ctx.fillStyle = vv>=bep ? 'rgba(34,197,139,.18)' : 'rgba(255,84,112,.18)';
+      ctx.fill(); ctx.restore();
+    }
+
+    ctx.save(); ctx.beginPath(); ctx.rect(L-2, T-14, (w-L-R+4)*st.p, h); ctx.clip();
+    line(ctx, X(0), Y(st.fc), X(MAXU), Y(st.fc), 'rgba(255,200,87,.85)', 1.6, [5,5]);
+    line(ctx, X(0), Y(0), X(MAXU), Y(P*MAXU), 'rgba(47,212,255,.95)', 2.6);
+    line(ctx, X(0), Y(st.fc), X(MAXU), Y(st.fc+VC*MAXU), 'rgba(167,139,250,.95)', 2.6);
+    ctx.restore();
+
+    ctx.font='10.5px system-ui,Tahoma,Arial'; ctx.textAlign='right';
+    ctx.textAlign='right';
+    function tag(txt, tx, ty, col){
+      var tw=ctx.measureText(txt).width+12;
+      ctx.fillStyle='rgba(11,16,32,.82)';
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(tx-tw, ty-9, tw, 18, 6); else ctx.rect(tx-tw, ty-9, tw, 18);
+      ctx.fill();
+      ctx.fillStyle=col; ctx.fillText(txt, tx-6, ty);
+    }
+    tag('الإيراد', X(MAXU)-12, Y(P*MAXU)-12, '#2fd4ff');
+    tag('التكلفة الكلية', X(MAXU)-12, Y(st.fc+VC*MAXU)+24, '#a78bfa');
+    tag('الثابتة', X(MAXU)-12, Y(st.fc)+16, '#ffc857');
+
+    if(bep>0 && bep<MAXU){
+      var bx=X(bep), by=Y(P*bep);
+      line(ctx, bx, by, bx, Y(0), 'rgba(255,255,255,.25)', 1, [3,4]);
+      dot(ctx, bx, by, 5, '#ffc857');
+      var blab='التعادل '+nf(Math.round(bep));
+      ctx.font='bold 10.5px system-ui,Tahoma,Arial';
+      var bw2=ctx.measureText(blab).width+14;
+      var bxp=Math.max(L+2, Math.min(bx-8-bw2, w-R-bw2));
+      var byp=by+18;
+      ctx.fillStyle='rgba(11,16,32,.86)';
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(bxp, byp-11, bw2, 22, 7); else ctx.rect(bxp, byp-11, bw2, 22);
+      ctx.fill();
+      ctx.strokeStyle='rgba(255,200,87,.45)'; ctx.lineWidth=1; ctx.stroke();
+      ctx.textAlign='center'; ctx.fillStyle='#ffc857';
+      ctx.fillText(blab, bxp+bw2/2, byp);
+    }
+    if(vv>0){
+      line(ctx, X(vv), Y(0), X(vv), Y(st.fc+VC*vv), 'rgba(255,255,255,.22)', 1, [3,4]);
+      dot(ctx, X(vv), Y(st.fc+VC*vv), 4, '#a78bfa');
+      dot(ctx, X(vv), Y(P*vv), 4, '#2fd4ff');
+    }
+
+    var profit = st.vol*CM - st.fc, mos = st.vol - bep;
+    setTxt('r4cm', nf(CM));
+    setTxt('r4cmr', (CM/P*100).toFixed(1)+'%');
+    setTxt('r4bep', nf(Math.round(bep)));
+    setTxt('r4bepv', nf(Math.round(bep*P)));
+    setTxt('r4p', nf(Math.round(profit)));
+    setTxt('r4mos', nf(Math.round(mos)));
+    setTxt('r4mosr', (st.vol>0?(mos/st.vol*100):0).toFixed(1)+'%');
+    setTxt('fc4lbl', nf(Math.round(st.fc/1000)*1000));
+    setTxt('v4lbl', nf(Math.round(st.vol)));
+  }
+  charts.push({
+    visible:false, draw:draw,
+    step:function(){
+      var m=false;
+      if(Math.abs(st.fc-tgt.fc)>200){ st.fc += (tgt.fc-st.fc)*0.14; m=true; } else st.fc=tgt.fc;
+      if(Math.abs(st.vol-tgt.vol)>5){ st.vol += (tgt.vol-st.vol)*0.14; m=true; } else st.vol=tgt.vol;
+      if(st.p<1){ st.p=Math.min(1, st.p+0.05); m=true; }
+      return m;
+    },
+    start:function(){ this.visible=true; if(REDUCE){ st.p=1; st.fc=tgt.fc; st.vol=tgt.vol; } draw(); wake(); }
+  });
+  var a=$('#fc4'), b=$('#v4');
+  if(a) a.addEventListener('input', function(){ tgt.fc=+a.value; wake(); });
+  if(b) b.addEventListener('input', function(){ tgt.vol=+b.value; wake(); });
+})();
+
+/* ---------- count up ---------- */
+function countTo(el, to, dur, dec){
+  if(!el) return;
+  dec = dec||0;
+  if(REDUCE){ el.textContent = nf(to, dec); return; }
+  var t0 = null;
+  function fr(ts){
+    if(!t0) t0 = ts;
+    var k = Math.min(1, (ts-t0)/dur);
+    el.textContent = nf(to*ease(k), dec);
+    if(k<1) requestAnimationFrame(fr);
+  }
+  requestAnimationFrame(fr);
+}
+function animW(el, to, dur, delay){
+  if(!el) return;
+  if(REDUCE){ el.setAttribute('width', to); return; }
+  var t0=null;
+  function fr(ts){
+    if(!t0) t0=ts;
+    var k = Math.max(0, Math.min(1, (ts-t0-delay)/dur));
+    el.setAttribute('width', (to*ease(k)).toFixed(2));
+    if(k<1) requestAnimationFrame(fr);
+  }
+  requestAnimationFrame(fr);
+}
+
+/* ---------- diagram plays ---------- */
+function play1(){
+  var dg = $('#dg1'); if(!dg || dg.dataset.done) return;
+  dg.dataset.done = '1'; dg.classList.add('play');
+  countTo($('#t1total'), 96000, 1600, 0);
+}
+function play5(){
+  var dg = $('#dg5'); if(!dg || dg.dataset.done) return;
+  dg.dataset.done = '1';
+  animW($('#w5a1'), 240.8, 700, 0);
+  animW($('#w5a2'), 103.2, 700, 120);
+  animW($('#w5m1'), 240.8, 700, 700);
+  animW($('#w5m2'), 72.24, 700, 820);
+  animW($('#w5c1'), 240.8, 700, 1300);
+  animW($('#w5c2'), 51.6, 700, 1420);
+  setTimeout(function(){
+    countTo($('#r5m'), 5, 600, 2);
+    countTo($('#r5c'), 4, 600, 2);
+    countTo($('#r5f'), 63000, 900, 0);
+    countTo($('#r5w'), 16500, 900, 0);
+  }, 1500);
+}
+function play6(){
+  var dg = $('#dg6'); if(dg) dg.classList.add('play');
+  var bars = $$('#bars6 .tr i');
+  if(!bars.length) return;
+  if(REDUCE){ bars.forEach(function(el){ el.style.width = el.dataset.w+'%'; }); return; }
+  bars.forEach(function(el,i){ setTimeout(function(){ el.style.width = el.dataset.w+'%'; }, 250 + i*160); });
+}
+
+/* ---------- observe viz blocks ---------- */
+var vizMap = {viz1:play1, viz2:function(){ startChart(0); }, viz3:function(){ startChart(1); }, viz4:function(){ startChart(2); }, viz5:play5, viz6:play6};
+function startChart(i){ var c = charts[i]; if(c && !c.visible) c.start(); }
+if('IntersectionObserver' in window){
+  var ioViz = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        var fn = vizMap[e.target.id];
+        if(fn) fn();
+        ioViz.unobserve(e.target);
+      }
+    });
+  },{threshold:0.2});
+  Object.keys(vizMap).forEach(function(id){ var el=document.getElementById(id); if(el) ioViz.observe(el); });
+} else {
+  play1(); play5(); play6(); charts.forEach(function(c){ c.start(); });
+}
+
+/* ---------- solved steps ---------- */
+$$('.card.solved').forEach(function(card){
+  var steps = $$('.step', card), ans = $('.ans', card);
+  var btn = $('[data-step]', card), all = $('[data-all]', card);
+  var i = 0;
+  function show(n){
+    i = Math.min(steps.length, n);
+    steps.forEach(function(s,k){ s.classList.toggle('on', k<i); });
+    if(ans) ans.classList.toggle('on', i>=steps.length);
+    if(btn){
+      if(i>=steps.length){ btn.textContent='خلص الحل ✓'; btn.disabled=true; btn.style.opacity='.55'; }
+      else btn.textContent = (i===0 ? 'ابدأ الحل' : 'الخطوة الجاية');
+    }
+  }
+  if(btn) btn.addEventListener('click', function(){ show(i+1); });
+  if(all) all.addEventListener('click', function(){ show(steps.length); });
+});
+
+/* ---------- quiz ---------- */
+$$('.qz').forEach(function(q){
+  var opts = $$('.opt', q), exp = $('.exp', q);
+  var right = $('.opt[data-c]', q);
+  opts.forEach(function(o){
+    o.addEventListener('click', function(){
+      opts.forEach(function(x){ x.disabled = true; });
+      if(o===right){ o.classList.add('ok'); }
+      else { o.classList.add('no'); if(right) right.classList.add('ok'); }
+      if(exp) exp.classList.add('on');
+    });
+  });
+});
+
+/* ---------- resize ---------- */
+var rt;
+window.addEventListener('resize', function(){
+  clearTimeout(rt);
+  rt = setTimeout(function(){ charts.forEach(function(c){ if(c.visible) c.draw(); }); }, 150);
+});
+})();
+</script>
+</body>
+</html>
