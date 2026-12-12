@@ -5,7 +5,7 @@
    - التحديث في الخلفية (stale-while-revalidate) + إعلان للصفحة إن فيه نسخة جديدة
    - طلبات قاعدة بيانات التحدي بتروح على النت مباشرة ومش بتتخزن
    © 2026 ELMNSY — كل الحقوق محفوظة */
-const VERSION = "elmnsy-ba7a1cd139";
+const VERSION = "elmnsy-f6048f9210";
 const HASHES = {"./index.html":"Ss2LNtMXwAKL7UWbJWwlRIvNlQT6W/vHq0MWQMh5wE4=","./manifest.webmanifest":"ceKnmzvF9LP53rRsaHiIkI7RDvVert1DGOoRK/QNTMQ=","./icons/icon-192.png":"lUZGh9fmI31NrNlAJeLZtYiSMUEtQv94dJJ4ZjXi/R8=","./icons/icon-512.png":"F80Xt/CWoGuQ5vLoL6x6xJPo4BRkj5b0SmfgpcmLdDA=","./icons/icon-maskable-512.png":"7r6sX5ornKRVqrSfNX1ufHfMl1EL6c4M48uCm4Q8PNE=","./icons/apple-touch-icon.png":"rn4NxQNja8zl5qZoTnPi8qU8stopY6B5nQ5br1tfXsQ=","./bank1.js":"GO2JvURrPvFkBVxGsSbePX75fGCpSB77gejqZP34AjQ=","./bank2.js":"PZ/iyVvHr0ckZl3E2wT1Z53CToNMWRWW45OnS7jzAZM=","./bank3.js":"R40zfJTsvM231vQapWjmAGFnbOgz70TR3O/C4YI9wX8=","./bank4.js":"Ptkll1qepTQ6QHuvj2d+rCmSaAxkMTBeoPm/8QzBZrM=","./bank5.js":"p0eUQkhOJ4JJPx58iOZBIn7YGNiFpKfDnQM2yZ0mqr8=","./bank10.js":"Eu5WSy65oSmose+u9FhI/dguS+tWU1p5LSNPWwTZaZM=","./bank11.js":"R2BMKus2sUZ9kjKt+qyN7cty+rfu5MZYInCCKCd+C84=","./bank12.js":"p9eZIxuwdTPTq9AQuQ5DxhQY3ONMMdG4mqNziDI6MhI=","./bank13.js":"rdR9g6JfRdomFf9K8Bpu9sB5ruc15iEa01LAr2ePhlA=","./bank14.js":"FyLXyMzApHBJFaX17eDohJY9Fz61WbJBZH2VeawB1bo=","./bank15.js":"9LYVhTunAeERg/6GcaY0psuVhzgOO7h6BKzC7VkvWfY=","./bank16.js":"pBRIon9xmiXBzrekuN12wB6lfumodNaeC1FLHr7ORWE=","./bank17.js":"tTIcSmXquepGcPcuB36vf5hJaEG5aL2+UAaKOLj9UBs=","./bank18.js":"EDjMJX4elVHSN0MRO80wQssknYwksprNPkrMKqH5/Ww=","./bank19.js":"ZwwVNU+/CRYbQHWEZJenA06tdUr91fHgw3aNa4RM31w=","./bank20.js":"7eawm2mlFc1YseSIoH9IqtM61Zc5p7M7ZZQq4/LA3LA=","./bank21.js":"fNo9QBlZshwuWv+Ic5TYQV+Nj02igA+VhuluK8i18A0=","./bank22.js":"eMxvBo0A09gPtjuws5efdD8Jdfyo1ISJjEg9wi1EQqk=","./bank23.js":"lYegNsgM1XJ4qLM/lM6I5gA9gtPI9J+GYbpb7wa6KbE=","./bank24.js":"0tymYEnpp5QHD9exea+YYa9DIy+3U6iE8uGES9Ksod0=","./bank25.js":"6cFNxPl6cRmF0c/dSGFQmVqmWx2B2OMZGFZcXv+yRW0=","./bank26.js":"q4HY95kMO3IYcEGV4YeVkRsbQKh0VOsCcewf/5CCS8w=","./bank27.js":"BiSivQZHNrGKbqU+9GvxHkmDghpidVgLiHXTXb/CRyE=","./bank28.js":"rukFHIh7QccKSjgYWXIbCxJSy3gz0SV6yDnorTynWa0=","./bank29.js":"U33b53xRQjJaFW8G99BNw8AsglXdeyMq3xvuImz+kxA=","./bank30.js":"scVAadm6TzTBmoXoexI9P9na4DFicR+BnN1uJ8JP6ZU=","./bank31.js":"jqJxK0Si/x3vp40WkvvPPfLwKEoWbxCbPbiCV6DS+co=","./bank6.js":"YYieYlc/VhZ5cts8zfCASPgBBWTQzqyrI4RcOLF10GA=","./bank7.js":"pGYo6nvMZdJmxAidS/6ZmnC342SFyPspYVwRg0qZGHw=","./bank8.js":"0kcJEq6aSEPr9znRX/ZvauvV6ah/6UzVhff0DmekiTU=","./bank9.js":"OFeUTylzSY6AqYcA2HElu8kkqBv3rwtPopwA1qtFxQs="};
 const FILES = Object.keys(HASHES);
 const SCOPE = new URL(self.registration.scope).pathname;
@@ -88,6 +88,8 @@ self.addEventListener("fetch", event => {
   const cacheP = caches.open(VERSION);
 
   if (req.mode === "navigate") {
+    // صفحة مش جزء من التطبيق (مش في HASHES): شبكة مباشرة، ما نرجّعش التطبيق مكانها
+    if (!expectedFor(rel)) { event.respondWith(fetch(req)); return; }
     const netP = fetch(req).then(async res => {
       if (!res || !res.ok) return res;
       try {
